@@ -16,3 +16,9 @@ Jacky 与 Muse 的日常工作流脚本存放处。
 
 ## fetch_x_post.py
 读取单条 X 帖子（FxTwitter 主、vxTwitter 备）。
+
+## 隐私护栏
+公开仓库，API key / cookie / 邮箱等隐私信息永不入库：`.gitignore` 拦截密钥类文件，推送前跑 `python3 scripts/check-secrets.py .`，命中即停。
+
+## x-tools
+X / 全平台阅读工具路由：单帖、评论区、串文长文、公众号/小红书/B站各用哪个工具，含审计结论与已知限制，见 `x-tools/ROUTING.md`。

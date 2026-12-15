@@ -1,0 +1,18 @@
+# 隐私护栏：密钥 / cookie / 本地配置永不入库（2026-12-14 用户定版）
+secrets/
+*secret*
+*api-key*
+*apikey*
+.env
+.env.*
+*.env
+*cookies*.txt
+*cookie*.txt
+*.pem
+*.key
+id_rsa*
+credentials*
+*.p12
+__pycache__/
+*.pyc
+.DS_Store
