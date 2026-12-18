@@ -1,0 +1,23 @@
+name: public_repo_workflow_sync
+title: Sync workflows to a public repository
+description: Publish or sync local workflows to a public repository only after access preflight and privacy, secret, and stale instruction checks, with remote verification.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:9c17ff12-6917-4550-841b-48c1afbde9ba
+  - message:assistant-msg-01a274d2-1c2c-7d4d-8ad9-a14889b193a1
+  - message:assistant-msg-01a274d4-ebac-75f4-a828-cc8324e69cd2
+  - message:assistant-msg-01a274d5-aa29-746b-81fa-4f1e74dff0a7
+  - message:assistant-msg-01a274d8-e7d0-7576-89ba-d9fdc665579f
+  - message:assistant-msg-f25497d2-10b8-85ff-2ebd-c0c37968bf07
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 14 days, public repository syncs show no secret, cookie, email, address, or private path published, no stale instruction or superseded policy pushed in a README or config, no push approval asked before a user only creation or repository selection step is named, and no sync reported done without reading the remote files back.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-14 the user asked for a public repository to hold workflows and set a hard rule that privacy information such as APIs must not be uploaded. Repository creation failed with a permission error, the user created it, a push was then blocked because the connected app had not been selected for the new repository, and the eventual push relied on a manual scan. A later review found no secrets but did find a pushed README still stating a superseded cookie policy opposite to the user's latest direction, and no guardrail against a future mistaken upload, with the fix still awaiting approval. Skill search found no skill covering public repository publishing checks, and the GitHub connector doc covers access and push mechanics only. This generic skill, with no account names or secret values in it, teaches access preflight, privacy and stale instruction scanning, kept guardrails, and remote read back for the recurring sync the user was promised.
+  review_after: '2026-12-29T07:03:00+08:00'
+  reviewed_at: '2026-12-15T07:03:00+08:00'

@@ -22,3 +22,12 @@ Jacky 与 Muse 的日常工作流脚本存放处。
 
 ## x-tools
 X / 全平台阅读工具路由：单帖、评论区、串文长文、公众号/小红书/B站各用哪个工具，含审计结论与已知限制，见 `x-tools/ROUTING.md`。
+
+## custom-skills
+全部自定义技能备份（思考方法、X 阅读、视频报告、老爷爷技能集等）。第三方 vendored 的 x-reader 未入库（上游文件含作者邮箱，触发隐私扫描），需要时从上游重新安装。
+
+## agent-templates
+AGENTS.md / SOUL.md / IDENTITY.md 模板备份。不含 MEMORY.md、USER.md、memory/ 等个人记忆与用户信息。
+
+## free-api 补充
+- `scaledown-free.py`：ScaleDown 免费 Summarize/Compress（密钥本地读取，不入库）

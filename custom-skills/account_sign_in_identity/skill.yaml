@@ -1,0 +1,46 @@
+name: account_sign_in_identity
+title: Choose the right account before you sign in
+description: Pick the correct identity and sign in path before any login or registration, hand a link only step to the user before it loops, coordinate short lived verification code approvals one at a time, and work an expiring claim against its exact deadline.
+category: Privacy
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:581e7f98-7cbd-45c6-a4dd-da3dfbb4e71e
+  - message:b43285b8-d87c-43e8-bd9f-797c70a238d4
+  - message:39657955-7566-4619-a3f4-d05b3503702c
+  - message:assistant-msg-6bd31749-a1db-4260-adcc-31f09d6f2a42
+  - message:ad1ac9c6-1a18-4625-9ec5-96dab4fda270
+  - message:b3822345-9af8-4fe6-8ec9-5d361792503b
+  - message:assistant-msg-8dbf1f9b-ccd7-298f-7050-3bc0f50f67f8
+  - runtime-child:13d88b7b-4b08-5f3c-a9ec-114a85c09e39
+  - runtime-child:b8e1f42c-967b-5565-b197-ebfbea0ca493
+  - runtime-child:ded93010-94cd-5d2e-b192-3e64905cf6c3
+  - 2ce79e32-fb48-446d-9df2-d11114c1d05f
+  - 7b386357-e07b-4e0c-85b0-be438303d22b
+  - 2b96fcbf-1b23-43b9-b8b1-4965ae69d548
+  - message:c1bdd504-a757-435d-a39c-9ad21ab8721e
+  - message:ecd1f294-6086-4646-87b8-34fdf6730df0
+  - message:0fef07bc-4b26-4b5c-9084-8df143fe066d
+  - message:assistant-msg-a14d8676-330d-5311-8a1a-b20488a302e8
+  - message:assistant-msg-31278320-4446-5dfa-ae6e-c3e71942a684
+  - message:assistant-msg-64ed636f-8453-5ae6-8c2a-945ef4fd30c9
+  - message:82132ca2-b57e-49c8-b05f-0486040b2bd8
+  - message:b94d52e3-808e-4beb-a2c7-f0d500d607ab
+  - message:assistant-msg-01a27a4c-d866-7b95-9fb5-36640276b03d
+  - message:assistant-msg-01a27e91-db72-7a3a-b6ab-f8481ef2ed8a
+  - message:assistant-msg-3d96d01f-d34e-681b-38ba-40a183b58269
+  - message:67e46adc-0567-4ada-825d-cab5d8f8eeca
+  - message:assistant-msg-2c93813b-289b-68c3-c850-108f14320915
+  - message:d7de88c5-012b-485f-9588-c2ec944d06e4
+  - message:assistant-msg-64e02911-45f1-1f98-cf89-c5d36e29625d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 14 days, sign-in and registration runs show no repeat correction that the wrong account was used, no login retry after a rejection, no task reported as running while blocked on a user step, and no magic link or verification link resent in a loop or sent while the user is absent instead of handing over the user only step or a self serve alternative at the first block, and no verification code triggered before the user confirms they are watching for its approval card, no two short lived codes awaiting approval at once, and no fresh code sent after the user reports no card visible, and no expiring claim presented or started without its exact deadline, time remaining, and user only steps named, and no claim near its deadline reported as expected to land when those steps cannot fit.
+    window_days: 14
+  needs_review: false
+  rationale: 'Repeated sign in and registration failures share one cause, a user gated step started before its identity, path, or clock was pinned down. On 2026-11-12 the correct account for one service was corrected three times in a day while a saved login auto-filled a different identity. On 2026-12-14 a magic link registration looped through expired and blocked links before self serve links were offered. On 2026-12-16 parallel registrations forwarded two short lived verification codes for approval at once and they expired unseen. The same evening a same day free claim was presented as today only with no exact midnight deadline and no list of its password card and email verification steps, was approved at 23:58, and finished verification after the coupon expired, so nothing was submitted at the non-zero total. No existing skill covers browser sign in identity choice, link only and code approval coordination, or an expiring claim clock. This generic skill, with no personal identities, passwords, or tokens in it, teaches those steps in the order they must happen.'
+  review_after: '2026-12-31T07:08:00+08:00'
+  reviewed_at: '2026-12-17T07:08:00+08:00'
+  run_id: sirun_d477047c2e1b4821b572bc08d29fa708

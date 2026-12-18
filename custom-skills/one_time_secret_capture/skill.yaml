@@ -1,0 +1,30 @@
+name: one_time_secret_capture
+title: Keep a show once secret from being lost
+description: Keep a show once secret usable by agreeing who will capture its value before it is created and counting it usable only after the save is confirmed and, for Muse use, a test proves it.
+category: Privacy
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 14 days, every show once credential is created only after a capture mode is agreed, user store or Muse use restricted file, none is counted usable before its save is confirmed and, for Muse use, a test proves it, no full value appears in chat, memory, a skill, a repository, or a log, and no key is reported lost or needing recreation because its value was not captured.
+    window_days: 14
+  evidence_handles:
+  - assistant-msg-19ae2668-fefd-30a0-ff28-1a1a5522bcec
+  - assistant-msg-5ce6fe44-8b50-b0ef-8f1b-870a4307f0b6
+  - assistant-msg-b8f7e7ca-cba8-4c15-9b05-368f43e4055c
+  - assistant-msg-6ed03743-93d4-4c48-9d14-1768cd01e65d
+  - /home/hatch/workspace/custom-skills/account_sign_in_identity/skill.yaml
+  - /opt/hatch/connectors/onepassword/CONNECTOR.md
+  - message:assistant-msg-19a15776-7a8c-5a14-1b7b-3618230b5129
+  - message:733a61a9-f11c-470c-9d23-6509fe3d3ab1
+  - message:assistant-msg-99477756-5146-c241-1519-19fec11dd55b
+  - message:706731f9-0523-4528-893f-d3b363dfd3e9
+  - message:5042d064-4aa1-4d52-a18c-d20bf7318766
+  - message:assistant-msg-01a27cd9-7700-79b6-bd8d-9ce25b198863
+  needs_review: false
+  rationale: On 2026-11-14 three show once API keys were created and every full value was lost, leaving three keys listed and none usable, because no capture step was agreed before creation. On 2026-12-16 a show once key for Muse's own authorised use succeeded under the opposite arrangement. The user confirmed the capture plan first, the browser returned the value once in its internal handoff, and it was saved in a local file with owner only permissions. A masked onboarding key with progress marked done proved to be no usable key when the key list was checked and found empty. The first test timed out and its approval expired, then a retry passed, so a timed out test means saved but unverified rather than lost. This generic skill, with no secret values in it, separates user store capture from Muse use capture and requires the mode, save, and any Muse use test to be settled before a key counts as usable.
+  review_after: 2026-12-31T07:08:00+08:00
+  reviewed_at: 2026-12-17T07:08:00+08:00
+  run_id: sirun_0c99a9ae3a12418eaac4ab8bff2f7f52

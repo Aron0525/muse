@@ -1,0 +1,34 @@
+name: video_link_report
+title: Turn a video link into a detailed report
+description: Download a video the user sends, transcribe it with ASR, and deliver a very detailed report with all knowledge points, full per section depth, and unverified claims flagged, and extract concise knowledge notes by domain from the report library when asked.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:48d3ee39-b76c-4eab-ab63-c1e707cf1aaa
+  - message:c0603c37-69ef-4735-a616-a8440c484da6
+  - message:b74d08dc-9a08-4b2a-a1bf-df5b266ebf58
+  - message:df682190-1f95-4769-ba85-e0f245aef504
+  - message:0d662099-689d-4315-8be1-af282ec3319b
+  - message:74718c5d-f047-4502-a72b-4c8b6255cfb2
+  - message:07de4972-1422-4c2f-9cca-3003802ac673
+  - message:68968a1a-9db5-486a-8bdb-c6573edcae5a
+  - message:c31a1b00-f307-40e9-84bb-b23b10b4573c
+  - message:assistant-msg-43917f44-8a92-4e52-147d-3e9be5b9b4f0
+  - message:assistant-msg-81985396-3577-ba1f-7d4a-222bba46855f
+  - message:03d72b3f-a4d7-4c67-9487-8e68ceb5fe7f
+  - message:811a0817-345c-4b6a-b51e-29e447a2b371
+  - message:f246c1b3-0a00-4c82-96d0-341123cad75f
+  - message:assistant-msg-8ccafa46-10ad-2a1b-4aff-c46c8cf6b75e
+  - message:assistant-msg-9c509102-a452-bb1e-812f-b302adc760af
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next 14 days, video link reports show no report built from the wrong or a stale video, no whole queue retried item by item after its download channel is shown broken, no long transcription restarted from zero after an interruption or OOM, every blocked item reported once with its unblock option, no filed report whose stored body is encoded or unreadable in its detail view, no public link reported updated while its publish approval is still pending, no lecture or section delivered as complete when it is only a thin core viewpoint paragraph, no notes built without a complete transcript presented as the speaker's complete content, no knowledge note built by concatenating or copying report language or walking report by report instead of extracting concise points by domain in plain language, and no library count or correction stated before a same turn live check settles it.
+    window_days: 14
+  needs_review: false
+  rationale: Between 2026-12-12 and 2026-12-13 the user defined a standing workflow, send a video link, download it, extract the text by ASR, and produce a very detailed report with all knowledge points, then sent link after link. The failures no existing skill covers were a near substitution of an older video after a download failure, a 95 minute transcription OOM killed as one file then failing again on a bare model name and a wav decoding incompatibility, five downloads requeued as a batch and failing again the same way, duplicate links, encoded report bodies hidden behind a normal looking list, a public update reported live while publish approval was still pending, and lecture notes under 100 characters each built without a complete transcript. On 2026-12-17 knowledge notes from the library were sent back four times in one day, for using the library language instead of summarising, for AI language instead of plain human language, for copying instead of extracting points by domain with
+    explanation, and then for being too cumbersome instead of a concise list. On 2026-12-18 a correction claiming the public link still showed the old count was sent before the live check settled and had to be corrected again seconds later when the link proved current. The shipped transcribe_recordings skill covers bounded chunk transcription only. This generic skill covers download identity, queue and channel failure, provenance and depth, filing and published count verification, and the knowledge note shape the user named.
+  review_after: '2027-01-01T06:54:00+08:00'
+  reviewed_at: '2026-12-18T06:54:00+08:00'
