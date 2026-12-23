@@ -38,6 +38,9 @@ main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
 .readerBar{position:sticky;top:0;background:var(--bg);padding:10px 0;margin-bottom:4px;display:flex;gap:8px;z-index:6}
 .readerBar .back{margin-bottom:0}
 body.reading header{display:none}
+#syncBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+#syncBar input{flex:1;min-width:150px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:13px}
+#syncBar button{padding:6px 12px;font-size:12.5px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -56,6 +59,14 @@ body.reading header{display:none}
 <button data-f="unread">未读</button>
 <button data-f="deleted">已删除</button>
 </div>
+<div id="syncBar">
+<span id="syncStatus">同步：未设置</span>
+<input type="password" id="ghToken" placeholder="粘贴 GitHub Token（只存本浏览器）" autocomplete="off">
+<button id="saveToken">保存 Token</button>
+<button id="syncNow">立即同步</button>
+<button id="clearToken">清除 Token</button>
+<span>Token 只存在你这台设备的浏览器里，不上传、不进仓库。只用仅限 Aron0525/muse 一个仓库、Contents 读写的细粒度 Token，别分享给任何人。</span>
+</div>
 </header>
 <main>
 <div id="toolBar"></div>
@@ -71,13 +82,15 @@ body.reading header{display:none}
 </main>
 <div id="toast"></div>
 <script>
-const LS='library-state-v1',LSG='library-generated-notes-v1';
+const LS='library-state-v1',LSG='library-generated-notes-v1',LST='library-gh-token-v1';
+const GH_REPO='Aron0525/muse',GH_STATE_PATH='library/state.json';
 let state={};try{state=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 let genNotes={};try{genNotes=JSON.parse(localStorage.getItem(LSG)||'{}')}catch(e){}
 let repoItems=[],items=[],filter='all',currentPath=null,listScroll=0,pushed=false,onlyNew=false,busy=false;
 const $=s=>document.querySelector(s);
-function save(){localStorage.setItem(LS,JSON.stringify(state))}
-function saveGen(){localStorage.setItem(LSG,JSON.stringify(genNotes))}
+function save(){localStorage.setItem(LS,JSON.stringify(state));scheduleSync()}
+function touch(path,patch){state[path]={...(state[path]||{}),...patch,ts:Date.now()};save()}
+function saveGen(){localStorage.setItem(LSG,JSON.stringify(genNotes));scheduleSync()}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function byteLen(s){return new TextEncoder().encode(s).length}
 function rebuildItems(){
@@ -210,7 +223,7 @@ async function organize(it){
   const title=it.title.replace(/\s*[—-]\s*详细报告\s*$/,'')+'·知识点';
   const content='# '+title+'\n\n> 来源报告：'+it.title+'\n> 整理日期：'+today()+'\n'
     +(ex.fallback?'> 注意：'+ex.fallback+'\n':'')+'\n'+ex.body+'\n';
-  genNotes[it.path]={title:title,content:content,date:today(),sourceTitle:it.title};
+  genNotes[it.path]={title:title,content:content,date:today(),sourceTitle:it.title,ts:Date.now()};
   saveGen();rebuildItems();
 }
 function notesList(){return items.filter(it=>it.type==='note'&&!(state[it.path]||{}).deleted)}
@@ -295,7 +308,7 @@ async function batchDownload(){
   a.download='整理笔记-'+today().replace(/-/g,'')+'.zip';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  for(const f of files)state[f.path]={...(state[f.path]||{}),downloaded:true};
+  for(const f of files)state[f.path]={...(state[f.path]||{}),downloaded:true,ts:Date.now()};
   save();render();
   if(fail)alert('已打包 '+files.length+' 份，'+fail+' 份读取失败未包含。');
 }
@@ -369,7 +382,7 @@ async function openItem(path,push=true){
     const text=await fetchItemText(it);
     if(currentPath!==path)return;
     $('#reader').innerHTML=md(text);
-    state[path]={...(state[path]||{}),read:true};save();
+    touch(path,{read:true});
   }catch(e){if(currentPath===path)$('#reader').innerHTML='<p>读取失败（'+esc(String(e.message||e))+'），可点上方下载按钮直接下 MD。</p>'}
 }
 window.addEventListener('popstate',e=>{
@@ -387,20 +400,123 @@ document.addEventListener('click',async e=>{
     catch(err){busy=false;render();alert('整理失败：'+(err.message||err));}
     return;
   }
-  const fv=e.target.closest('[data-fav]');if(fv){const p=fv.dataset.fav;state[p]={...(state[p]||{}),fav:!(state[p]||{}).fav};save();render();return}
-  const t=e.target.closest('[data-todo]');if(t){const p=t.dataset.todo;state[p]={...(state[p]||{}),todo:!(state[p]||{}).todo};save();render();return}
-  const r=e.target.closest('[data-read]');if(r){const p=r.dataset.read;state[p]={...(state[p]||{}),read:!(state[p]||{}).read};save();render();return}
-  const d=e.target.closest('[data-del]');if(d){const p=d.dataset.del;const del=!(state[p]||{}).deleted;if(del&&!confirm('删除这篇？只是从你的列表隐藏，仓库文件还在，可在「已删除」里恢复。'))return;state[p]={...(state[p]||{}),deleted:del};save();render();return}
+  const fv=e.target.closest('[data-fav]');if(fv){const p=fv.dataset.fav;touch(p,{fav:!(state[p]||{}).fav});render();return}
+  const t=e.target.closest('[data-todo]');if(t){const p=t.dataset.todo;touch(p,{todo:!(state[p]||{}).todo});render();return}
+  const r=e.target.closest('[data-read]');if(r){const p=r.dataset.read;touch(p,{read:!(state[p]||{}).read});render();return}
+  const d=e.target.closest('[data-del]');if(d){const p=d.dataset.del;const del=!(state[p]||{}).deleted;if(del&&!confirm('删除这篇？只是从你的列表隐藏，仓库文件还在，可在「已删除」里恢复。'))return;touch(p,{deleted:del});render();return}
   if(e.target.closest('a'))return;
   const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
   const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));render()}
 });
 $('#q').addEventListener('input',render);
-$('#readerFav').addEventListener('click',()=>{if(!currentPath)return;state[currentPath]={...(state[currentPath]||{}),fav:!(state[currentPath]||{}).fav};save();syncReaderFav()});
-$('#readerDl').addEventListener('click',()=>{if(!currentPath)return;state[currentPath]={...(state[currentPath]||{}),downloaded:true};save()});
+$('#readerFav').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{fav:!(state[currentPath]||{}).fav});syncReaderFav()});
+$('#readerDl').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{downloaded:true})});
 $('#back').addEventListener('click',()=>{if(pushed){history.back()}else{history.replaceState(null,'',location.pathname+location.search);showList()}});
+
+// SYNC-BEGIN
+let syncTimer=null,syncing=false,syncDirty=false;
+function ghToken(){try{return localStorage.getItem(LST)||''}catch(e){return ''}}
+function setSyncStatus(s){const el=$('#syncStatus');if(el)el.textContent='同步：'+s}
+function mergeState(remote){
+  if(!remote)return;
+  const ri=remote.items||{};
+  for(const k of Object.keys(ri)){
+    const r=ri[k],l=state[k];
+    if(!l||(r.ts||0)>(l.ts||0))state[k]=r;
+  }
+  const rg=remote.genNotes||{};
+  for(const k of Object.keys(rg)){
+    const r=rg[k],l=genNotes[k];
+    if(r&&r.content&&(!l||(r.ts||0)>(l.ts||0)))genNotes[k]=r;
+  }
+  localStorage.setItem(LS,JSON.stringify(state));
+  localStorage.setItem(LSG,JSON.stringify(genNotes));
+  rebuildItems();
+}
+function buildStatePayload(){
+  const payload={version:1,updated:new Date().toISOString(),items:state,genNotes:{}};
+  let total=0;
+  for(const k of Object.keys(genNotes)){
+    const g=genNotes[k];total+=byteLen(g.content||'');
+    payload.genNotes[k]={title:g.title,date:g.date,sourceTitle:g.sourceTitle,ts:g.ts||0,content:g.content};
+  }
+  if(total>800000){
+    for(const k of Object.keys(payload.genNotes)){delete payload.genNotes[k].content;payload.genNotes[k].contentOmitted=true}
+  }
+  return payload;
+}
+function b64encodeUtf8(s){
+  const bytes=new TextEncoder().encode(s);let bin='';
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function b64decodeUtf8(b64){
+  const bin=atob(String(b64).replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+async function ghGetState(token){
+  const r=await fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_STATE_PATH+'?ref=main',
+    {headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}});
+  if(r.status===404)return {sha:null,data:null};
+  if(!r.ok)throw new Error('GitHub 读取失败 '+r.status);
+  const j=await r.json();
+  return {sha:j.sha,data:JSON.parse(b64decodeUtf8(j.content))};
+}
+async function syncNow(manual){
+  const token=ghToken();
+  if(!token){setSyncStatus('未设置 Token（仅本地）');if(manual)toast('先粘贴并保存 GitHub Token');return}
+  if(syncing){syncDirty=true;return}
+  syncing=true;setSyncStatus('同步中…');
+  try{
+    for(let attempt=0;attempt<2;attempt++){
+      const remote=await ghGetState(token);
+      mergeState(remote.data);
+      const body={message:'同步图书馆状态（收藏/已读/待办/删除/整理）',
+        content:b64encodeUtf8(JSON.stringify(buildStatePayload(),null,1)),branch:'main'};
+      if(remote.sha)body.sha=remote.sha;
+      const r=await fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_STATE_PATH,
+        {method:'PUT',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+         body:JSON.stringify(body)});
+      if(r.ok){setSyncStatus('已同步 '+new Date().toLocaleTimeString());render();break}
+      if((r.status===409||r.status===422)&&attempt===0)continue;
+      throw new Error('GitHub 写入失败 '+r.status);
+    }
+  }catch(e){
+    setSyncStatus('失败：'+(e.message||e));
+    if(manual)toast('同步失败：'+(e.message||e));
+  }
+  syncing=false;
+  if(syncDirty){syncDirty=false;scheduleSync()}
+}
+function scheduleSync(){
+  if(!ghToken()){setSyncStatus('未设置 Token（仅本地）');return}
+  setSyncStatus('待同步…');
+  clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),2500);
+}
+async function loadRemoteState(){
+  try{
+    const r=await fetch('state.json?t='+Date.now());
+    if(r.ok)mergeState(await r.json());
+  }catch(e){}
+  if(ghToken()){setSyncStatus('已设置 Token，待同步');scheduleSync()}
+  else setSyncStatus('未设置 Token（仅本地）');
+}
+$('#saveToken').addEventListener('click',()=>{
+  const v=$('#ghToken').value.trim();
+  if(!v){toast('先粘贴 Token');return}
+  localStorage.setItem(LST,v);$('#ghToken').value='';
+  toast('Token 已保存到本浏览器，开始同步');syncNow(true);
+});
+$('#clearToken').addEventListener('click',()=>{
+  localStorage.removeItem(LST);$('#ghToken').value='';
+  setSyncStatus('未设置 Token（仅本地）');toast('Token 已清除');
+});
+$('#syncNow').addEventListener('click',()=>syncNow(true));
+// SYNC-END
 history.replaceState({view:'list'},'',location.hash.startsWith('#/item/')?location.href:location.pathname+location.search);
 rebuildItems();
+loadRemoteState().then(()=>render());
 fetch('manifest.json').then(r=>r.json()).then(m=>{repoItems=m.items||[];rebuildItems();render();
   const h=location.hash.match(/^#\/item\/(.+)$/);
   if(h){const p=decodeURIComponent(h[1]);if(items.some(i=>i.path===p))openItem(p,false)}})

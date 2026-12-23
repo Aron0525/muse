@@ -42,5 +42,44 @@ git pull
 
 - 这是公开仓库，任何人都能看。不要往这里放 API 密钥、密码、cookie、节点链接、私人邮箱和地址。
   推送前可以跑一遍扫描：`python scripts\check-secrets.py library`
-- 网页上的已读/待办标记存在浏览器本地，换设备不会同步。
+- 网页上的收藏/已读/待办等状态经 state.json 同步，见下节；没设置 Token 时只存浏览器本地。
 - 仓库根目录的 `schedule.ics` 是手机日历订阅，不要动它。
+
+## 收藏/已读/待办/删除/整理状态双向同步（state.json）
+
+网页的收藏、已读、待办、删除、已下载和自己整理的笔记，同步文件是
+`library/state.json`，格式：
+
+```json
+{
+  "version": 1,
+  "updated": "2026-12-23T14:00:00.000Z",
+  "items": {
+    "reports/某报告.md": {"fav": true, "read": true, "todo": false,
+                          "deleted": false, "downloaded": false, "ts": 1798000000000}
+  },
+  "genNotes": {
+    "reports/某报告.md": {"title": "某报告·知识点", "date": "2026-12-23",
+                          "sourceTitle": "某报告", "ts": 1798000000000,
+                          "content": "# 某报告·知识点\n\n…"}
+  }
+}
+```
+
+- `items` 的键是条目路径（整理笔记是 `notes/…`，自己整理的笔记是 `gen:reports/…`），
+  `ts` 是该条最后修改的毫秒时间戳；合并时每条以 `ts` 较新的为准。
+- `genNotes` 是网页里「整理」生成的知识点笔记全文（总量超过约 800KB 时只同步标题，
+  条目带 `"contentOmitted": true`，全文留在生成它的浏览器里）。
+- Muse 可以直接读/改这个文件并推送，网页下次打开自动合并；
+  网页端改动在设置 Token 后自动写回这个文件，Muse 拉取即可见。
+
+### 网页端设置 Token（一次性）
+
+1. GitHub 头像 → Settings → Developer settings →
+   Personal access tokens → Fine-grained tokens → Generate new token。
+2. Repository access 选 Only select repositories，只勾 `Aron0525/muse`。
+3. Permissions → Repository permissions → Contents 选 Read and write，其余不给。
+4. Expiration 选一个期限（如 90 天），生成后复制 Token。
+5. 回到图书馆网页顶部同步栏，粘贴 Token 点「保存 Token」。
+   Token 只存在这台设备的浏览器 localStorage 里，不进仓库、不要发给任何人；
+   到期或泄露时在 GitHub 撤销并在网页点「清除 Token」。
