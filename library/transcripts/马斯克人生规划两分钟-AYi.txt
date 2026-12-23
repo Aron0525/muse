@@ -1,0 +1,43 @@
+Our belief is that the value of compute per watt will increase over time, not decrease.
+And the reason for that, I think it should be obvious to people, really,
+is that as you improve the AI software, as the models get better and better,
+they're able to, you get more useful intelligence per watt.
+And the value of that compute is proportionate to the useful intelligence per watt.
+And that's why you see things like even old computers like H100s renting for more than they rented when they were new.
+And I think that's likely to continue.
+I think we're going to face a shortage of superintelligence compute.
+And that shortage is going to remain for a long time.
+So I think the smart move is to do short-term contracts and to essentially place the bet on useful intelligence per watt increasing rapidly,
+which obviously is done.
+So that's what's happened so far.
+And also, if you look at, say, how are our short-term contracts renewing?
+Are they renewing at higher dollars per watt or lower?
+And we see them renewing at higher dollars per watt, not lower dollars per watt.
+We are also, frankly, hounded relentlessly by every hyperscaler
+and by dozens of smaller companies to rent more of our compute.
+So we could rent out our compute several times over if we said yes to everyone.
+That's just the situation here.
+That's why I posted that sort of video meme of the Monty Python cheese shop sketch
+where the guy goes into a cheese shop to get some cheese, and they actually have no cheese.
+And so he goes, like, what about this kind of cheese?
+What about that kind of cheese?
+And they really just don't have any cheese.
+So we've actually tried to offload some of our inference compute to other cloud providers
+so that we can use more compute for training, and we get the cheese shop sketch.
+You know, they'll say, like, well, we'll ask them about what about some, you know, GB300s.
+Nope, don't have any of those.
+What about, you know, some GB200s?
+Nope, don't have any of those.
+What about some Tfews?
+Nope.
+What about some trainers?
+Nope.
+What about some, okay, how about some H100s?
+And like, well, we might have some overseas somewhere, and then they'll check and come back
+and say, nope, we don't have that either.
+So it's like ridiculous.
+Yeah.
+So I don't think we're going to have a demand issue here.
+And like, it's not impossible.
+I'm not saying this will happen.
+It's not impossible that we will have a six-month payback period for compute next year.

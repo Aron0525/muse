@@ -1,0 +1,103 @@
+the application. But for me personally, I have basically been kind of all in,
+mostly all in on cloud agents because they're extremely powerful. And the really powerful
+thing about Cursor is the cloud agents actually, where if you spend a little bit of time setting up
+your environment, these control skills, these verification skills pay a huge amount of
+dividends, because it's not just something that makes you as a single engineer better. It actually
+levels up your whole team and even your whole company, because you can actually start thinking
+about cloud agents, you can start thinking about automations that automatically do things. Like,
+I kind of talk about this a bit later, but I'll just kind of get into it. Where, you know, for
+example, like, I talk a lot about this agent we have called Benny, right, who, who, you know,
+takes all of the bug reports that we get, and it automatically goes off in the cloud, opens up a
+cloud, it's, you know, it's desktop, it runs Cursor in its own computer, and it uses the same control
+skills to interact with the application and try to reproduce the bug or the user report. And this is
+so, so powerful because at once I can immediately, I get so much information from this automatically.
+Like here in this example, you can see that the Benny actually reproduced the bug, but it's already
+fixed on main. So it actually confirms that we fixed this problem already. And all I need to do is just
+release another build of Cursor. So that's like huge information there that I didn't have to go off
+and sit with an agent, you know, and spend an hour trying to feel like, is this fixed? Is this not fixed?
+So you, you, you gain back so much time. But, you know, everybody on my team benefits from this.
+Everybody in the company benefits from this. So definitely think that, you know, keeping these,
+using cloud agents is super powerful. But yeah, it's like a journey. You have to trust it first,
+right? Before you, you get to this point. And that's, it goes back to what I was saying here,
+where, you know, it's very hard. It's almost impossible. And I would definitely encourage you
+not to try to jump from, you know, like, if you're still in this zone, you don't want to jump to like,
+I'm going to spawn a hundred or thousands of cloud agents right now, because you're just going to
+waste a lot of tokens. And it's going to be extremely expensive.
+Yeah. So just to kind of recap so far, basically the, if we wanted to go on the journey that you've
+kind of gone on, it would be just start with verification, building some, some skills and
+some, some ways of determining that the agents are producing at least like correct code, whether,
+like you said, whether it's good code or not, it's maybe a separate question, but like, it's,
+it's technically solving the problem by looking at, you know, stack traces, looking at, you know,
+the actual behavior in the app and so on. And then once we trust it locally, then we can start
+to think about scaling into the cloud and running more agents that are picking up signals, I guess,
+on their own. Right. So whether that's like a bug report that comes in or something, they can go
+and pick it up and solve the problem and give us back a PR. And then maybe the last step is like
+auto-merging the PRs, which is where you're at, maybe not where everyone is at, and then reviewing
+the one main, but is that, is that about right? Yeah, exactly. I think, yeah, that's why I drew this,
+this, this, this curve, right? Because that, this, this basically describes my journey of, you know,
+when I started, barely could use a couple of agents and I was just observing every single thing.
+I think there's really no shortcut for going from here to there, because this is really about your
+personal level of trust in agents, right? Obviously, you know, as an engineer, you don't
+want to just slot code into production. So how do you actually build up that trust takes a lot of,
+uh, I guess, taste and judgment? Um, but, uh, you know, like I think plugins like Pstack
+definitely kind of help you, uh, get up to speed much quicker. Uh, and so I guess it's like,
+if you trust me and you trust Pstack, then in, by extension, you can maybe trust your agents.
+But if you don't trust me, and I definitely would not encourage people to blindly trust me,
+uh, uh, you know, if you build up your own set of skills that you can obviously,
+you know, take a look at Pstack and kind of fork it, make it your own, improve the skills,
+definitely encourage that. Uh, but for me, it's really all about, it just keeps coming back to
+trust. You know, every one of us here in this chat have a different standard for engineering.
+Uh, and there are different things that are important for us in our code base. And, uh,
+when you are able to encode all of that into skills and you can verify that your agent is actually
+doing them that allows you to really kind of ascend this curve and, um, uh, you know,
+start automating things. Uh, there's another piece I wanted to talk about. Um, if there's
+yeah, go for it. I'll pick up more questions as I go, but yeah, I think there's a third part to this,
+which I haven't talked about yet, which is kind of an interesting one, which is like refactoring and
+rewriting. Like one of the, uh, I guess most controversial, one of the most controversial topics
+in the industry, I think is like, should you rewrite your app or not? Um, because I think
+engineers are very prone to this where, especially when you join a company, you come in and you see
+like the code base and you're like, oh man, this is shit. Like who wrote this code? You know, it's
+terrible. I want to rewrite the whole thing. There is a very common inclination. And I think a lot of,
+you know, before agents, um, and I guess arguably even now people will definitely
+discourage you from rewriting stuff, but I'm actually here to make a case for why you might
+want to consider it. Um, because I think it really depends, uh, you know, uh, brownfield applications,
+I think are actually in a pretty good spot, especially if they're set up well already. Uh,
+and like recently I've been talking to some people, but, uh, you know, I was just observing,
+I just noticed this parallel, which is that a lot of big tech company problems are now everybody's
+problems. Um, and the big tech company problem, you know, like when I was working at Meta,
+like we had this giant monorepo, we had like, I don't know, tens of thousands of engineers, just,
+you know, like banging on their keyboards and shipping code and a lot of really great engineers
+at Meta. Uh, but, uh, I'll say like, you know, you'll be surprised that the code quality is actually
+not that good. Um, and so I often joke that like, you know, before AI slot, we had human slot. Um,
+and so, uh, you know, I think a lot of big tech info, like, uh, like what Meta has or Google,
+you know, you know, really big tech companies are actually designed for that where you're sort of like,
+you're catering to the, the, you know, like, uh, that sounds so bad to say, but like the,
+the least capable engineer on your team, right? You build, you build frameworks, you build conventions,
+you build guardrails, you know, you restrict credentials so that, you know, your intern doesn't
+wipe your production database. Um, there's, uh, you know, if you have that level of infra already,
+I think your agents can actually already do a very solid job, right? Because they have the,
+the guardrails are already in place for agents to not cause havoc or not cause too much havoc.
+Uh, in your code base. Um, and you can always add more, you know, guardrails. Uh, but I think like
+Greenfield applications, especially are, you know, like the brand new applications are like the biggest
+risk in my opinion, uh, and also the greatest opportunity because, you know, if you vibe code
+a project, uh, a prototype, um, like we did for Grokbot, you know, Grokbot was spun up very, very,
+very quickly. Um, and if you, uh, if you haven't heard of, of Grokbot, it's like our, a new application
+we just launched yesterday. Uh, it's, it's really cool. Uh, lets you orchestrate your, create like
+individual agents that have their own identity and you can kind of orchestrate them. It's super
+cool. Definitely check it out. Uh, but yeah, that was, it's like a very, it was a very greenfield
+application. Like most prototypes are. So it was like vibe coded very quickly. Humans were not reading
+the code at all. And, uh, I had this tweet recently, uh, where I said something about organic architecture.
+Um, maybe I'll find it. Uh, but the idea is that, uh, when you have a completely vibe coded application,
+you essentially have no guardrails whatsoever. So, uh, your agents, when you give them a task,
+they will just solve it in whatever method is the most convenient. And over time you get into this,
+uh, situation where you have a code base that is spiraling out of control because you don't
+understand it. Uh, your agents understand it, I guess in a way, but like they've built something
+that is, you know, optimized for short, for shortcuts. Uh, and, uh, you know, it will,
+you will suffer. You have a lot of issues with that application. Uh, so I think starting,
+you're a code base with, uh, like very strong strings is very much needed. Uh, because like
+when you have a code base that you can trust, right, when you have guardrails that actually help you,
+uh, uh, help your agents write good code, you can get into the, you know, like into this part of the
+curve where I, I, where I, like I said, you know, I woke up today and I had like 20 PRs merged, uh, by my
+agents. And that's because I invested a lot, a lot of time, uh, over 600 PRs. I, I, I calculated
+yesterday, uh, when I refactored all of Grokbot to this new architect.
+Thank you.

@@ -1,0 +1,960 @@
+Let's start.
+So first of all, I hope you'll be enjoying the class so far.
+And thank you for filling out the survey.
+So we got some very useful and interesting feedbacks.
+One of the feedbacks is my impression.
+I haven't got a chance to talk to my co-lecturers or colleagues
+yet.
+But I read some comments you were saying
+that some of the problem sets are quite hard.
+The math part may be a bit more difficult than the lecture.
+So I'm thinking, so this is really the application lecture.
+And from now on, after three more lectures by Chun-Bung,
+there will be essentially the remainders
+of all applications.
+The original point of having this class
+is really to show you how math is applied,
+to show you those cases in different markets,
+different strategies, and in the real industry.
+So I'm trying to think, how do I give today's lecture
+with the right balance?
+This is, after all, the math class.
+Should I give you more math, or should I?
+You had enough math.
+I mean, it sounded like from the survey,
+you probably had enough math.
+So I probably want to focus a bit more on the application side.
+And from the survey, also it seems like most of you enjoyed,
+or wanted to listen to more on the application side.
+So anyway, as you've already learned from Peter's lecture,
+the so-called modern portfolio theory.
+And it's actually not that modern anymore,
+but we still call it modern portfolio theory.
+So you probably wonder, in the real world, how actually we use it.
+Do we follow those steps?
+Do we do those calculations?
+And so today, I'd like to share with you
+my experience on that, both in the past, a different area,
+and today, probably more focused on the buy side.
+Oh, come on in.
+Yeah.
+Actually, these are my colleagues from Harvard Management.
+So they will be able to ask me really tough questions.
+So anyway, so how am I going to start this class?
+You wonder why I handed out each of you a page.
+So does everyone have a blank page by now?
+Yeah.
+Actually, yeah.
+Could you also pass through?
+Yeah.
+So I want every one of you use that blank page
+to construct a portfolio.
+OK.
+So you say, wow, I haven't done this before.
+That's fine.
+Do it totally from your intuition,
+from your knowledge base as of now.
+So what I want you to do is to write down,
+to break down the 100% of what you want
+to have in your portfolio.
+OK, you said, give me choices.
+No, I'm not going to give you choices.
+You think about whatever you'd like to put on.
+Wide open, right?
+And don't even ask me the goal or the criteria based
+on what you want to do.
+And so totally free thinking.
+And but I want you to do it in five minutes.
+So don't overthink it and hand it back to me.
+OK.
+So that's really the first part I want
+you to show intuitively how you can construct a portfolio.
+OK.
+So what does a portfolio mean?
+That I have to explain to you.
+Let's say for undergraduates here,
+so your parents give you some allowance.
+You managed to save $1,000 on the side.
+You decided to put into investments, buying stocks
+or whatever, or gambling, or buy lottery tickets,
+whatever you can do.
+Just break down in percentage.
+That could be $1,000.
+Or you could be a portfolio manager,
+have 100 billions of dollars, or whatever.
+Or Dan and Save, they raise some money, start a hedge fund.
+They may have $10,000 to start with.
+How do you want to use those money on day one?
+Just think about it.
+So why are you filling out those pages?
+So please hand it back to me.
+It's your choice to put your name down or not.
+And then I will start to assemble those ideas
+and put it on the blackboard.
+And sometimes I may come back to ask you a question.
+Why do you want to put this?
+So that's OK.
+Don't feel embarrassed.
+I'm not going to put you on the spot.
+But the idea is I want to use those examples to show you
+how we actually connect theory with practice.
+I remember when I was a college student,
+I learned a lot of different stuff.
+But I remember one lecture so well.
+One teacher told me one thing.
+I still remember vividly well.
+So I want to pass it on to you.
+So how do we learn something useful?
+You always start with observation.
+So that's kind of the physics side.
+You collect the data.
+You ask a lot of questions.
+Try to find the patterns.
+Then what you do, you build models.
+You have a theory.
+You try to explain what is working, what's repeatable,
+what's not repeatable.
+So that's where the math comes in.
+You solve equations sometimes.
+But in economics, a lot of times, unlike physics,
+the repeatable patterns are not so obvious.
+So what you do after this?
+So you come back to observations again.
+You confirm your theory, verify your predictions,
+and find your error.
+Then this feeds back to this rule.
+And a lot of times, the verification process
+is really about understanding special cases.
+That's why today, I really want to illustrate
+the portfolio theory, use a lot of special cases.
+And so can you start to hand back your portfolio construction
+by now?
+OK, so just hand back whatever you have.
+You have one thing on the paper, that's fine.
+Or many things on the paper.
+Or you think as a portfolio manager, or you think as a trader,
+or you think simply as a student, or as yourself.
+All right, so I'm getting things back.
+I will start to write on the blackboard.
+And you can finish what you started.
+By the way, that's the only slide I'm going to use today.
+Because I realize, if I show you a lot of slides,
+you probably can't keep up with me.
+So I'm going to write down everything, just take my time.
+And so hopefully, you get a chance
+to think about questions as well.
+OK, I think, is anyone finished?
+Any more?
+OK, all right.
+Any more?
+Yeah.
+Okay, great. You guys are awesome. Okay, let me just have a quick look to see if I
+missed any, okay. Wow, very interesting. So I have to say, so some people have
+high conviction, a hundred percent in one of those. I think I'm gonna, I'm not
+gonna reach your name, so don't worry, okay. Okay, I'm just gonna read that the
+assets people put on, okay. So small cap equities, bonds, real estate, commodities,
+those who are there. Quantitative strategies, selection strategies, deep
+value models, food, drug sector models, energy, consumers, S&P index, ETF fund,
+government bonds, top hedge funds, so natural resources, timberland, farmland,
+checking account, stocks, cash, corporate bonds, rare coins, lotteries,
+collectibles. That's, that's very unique. And Apple stock, Google stock, gold, long-term
+saving annuities, so Yahoo, Morgan Stanley stocks. I like that. Okay, family trust.
+Okay, I think that's, that pretty much covered it. Okay, so I would say that list is more or
+less here. So after we, you've done this, when you, when you were doing this, what kind of
+questions came to your mind? Anyone wants to, yeah, please. How do you do it, right, really? What's the criteria?
+And so before we answer that question, how you do it, how do you group assets or exposures or strategies or even people by traders together?
+I mean, before we answer all those questions, we have to ask ourselves another question. What is the goal? What is the objective?
+Right? So we understand what portfolio management is. So here in this class, we're not talking about how to come up with a specific winning strategy in trading or investments.
+But we are talking about how to put them together. So this is what a portfolio management is about. So before we answer how, let's see why. Why we do it? Why do we want to have a portfolio?
+Right? That's a, that's a very, very good point. So let's understand the goals of portfolio management. So before we understand goals of portfolio management, let's understand your, your situations, everyone's situation. So let's, so let's look at this chart.
+So I'm going to plot. So I'm going to plot your spending as a function of your age. So when you are age 0 to age of 100. So everyone's spending pattern is different. So I'm not going to tell you this is the spending pattern.
+So obviously, when kids are young, they probably don't have a lot of hobbies or other tuition, but they have some basic needs. So they spend. Then the spending really goes up.
+Now your parents have to pay your tuition or you have to borrow loans, scholarships. And then you have, that's college. Then you have, you married, you have kids.
+You need to buy a house, buy a car, pay back student loans. You have a lot more spending. Then you go on vacation. You buy investments. You just have more spending coming up.
+So, but it goes to a certain point. It won't taper down, right? So you're not going to keep going forever. So that's your spending curve.
+And the other curve you think about is, what's your income? What's your earnings curve? You don't earn anything when you were just born.
+But you're earning. So this is spending. So let's call this 50. Your earning probably, typically, peaks around the age of 50. But it really depends.
+Then you probably go down back up, right? So that's your earning. And do they always match well? They don't. So how do you make up the difference?
+Right? You hope to have a fund, have an investment on the side, which can generate those cash flows to balance your earning versus your spending.
+Okay. So that's only one simple way to put it. So you got to ask about your situation. What's your cash flow look like?
+So then, so you say, my objective is, I'm going to retire at age of 50. Then after age of 50, I will live free. I travel around the world.
+Then I calculate how much money I need. So that's one situation. The other situation is, I want to graduate.
+I pay back all the student loans in one year, right? So that's probably another. And typically, people have to plan this out.
+And if I'm managing a university endowment, so I have to think about what the university's operating budget is like.
+How much money they need every year drawing from this fund. And then by maintaining, protecting the total fund for basically a perpetual purpose, right?
+Ongoing. And keep growing it. You ask for more contributions, but at the same time, generate more return.
+So that's, if you're a pension fund, you have to think about what time frame a lot of the people, the workers will retire.
+They will actually draw from the pension, right? And so every situation is very different.
+I mean, let me even expand it. So you think, oh, this is all about investment. No, no, no, this is not, this is not just about investment.
+So I was a trader for a long time at Morgan Stanley and later on a trading manager.
+So when I had many traders working for me, the question I was facing is, how much money I need to allocate to each trader?
+Let them trade. How much risk do they take, right? So they always said, oh, I have this winning strategy.
+I can make lots of money. Why don't you give me more limits? No, you're not going to have all the limits.
+You're not going to have all the capital we can give to you, right? So, I mean, I'm going to explain.
+You have to diversify. At the same time, you have to compare the strategies with different parameters.
+Liquidity, volatility, and many other parameters. And even you don't have, even you are not managing people.
+Let's say, I was giving this, so Dan, Save, Martin, and Andrew. So they start a hedge fund together.
+So each of them had a great strategy. Dan has five. Andrew has four. So they all together have 30 strategies.
+So they raise a certain amount of money or they just pull together their savings.
+But how do you decide which strategy to put more money, right? So on day one.
+So those questions are very practical. So you understand your goals.
+Then you're really not clear on how much risk you can take. So let's come back to that.
+So what is risk? As Peter explained in his lecture, right? So risk is actually not very well defined.
+So in the modern portfolio theory, we typically talk about variance or standard deviation of return.
+So today, I'm going to start with that concept, but then try to expand it beyond that.
+So stay with that concept for now. Risk, we use standard deviation for now.
+So what are we trying to do? So this, you're familiar with this chart, right?
+So return versus standard deviation. Standard deviation is not going to go negative.
+So we stop at zero. We stop at zero. But return can go below.
+0.
+And I'm going to reveal one formula before I go into it.
+I think it's useful to reveal what previously you learned.
+So let's say you have, I'm going to also clarify the notation
+as well so you don't get confused.
+So Peter mentioned Harry Markowitz's modern portfolio
+theory, which won him the Nobel Prize in 1990,
+along with Sharp and a few others.
+So it's a very elegant piece of work.
+And so, but today I will try to give you
+some special cases to help you understand that.
+So let's review one of the formulas here, which
+is really the definition.
+So let's say you have a portfolio.
+Let's call the expected return of the portfolio is r of p
+equal to the sum, a weighted sum, of all the return
+expected returns of each asset.
+You'll basically linearly allocate them.
+Then the variance, or let's just look at the variance.
+Sigma p square.
+So these are vectors.
+This is a matrix.
+The one in the sigma in the middle is a covariance matrix.
+OK, that's all you need to know about the mass at this point.
+So I want us to go through the exercise on that piece of paper
+I just collected back to put your choice of investment
+on this chart.
+OK, so let's start with one.
+So what is cash?
+Cash has no standard deviation.
+You hold cash.
+So it's going to be on this axis.
+It's a positive return.
+So that's here.
+So let's call this cash.
+Where is, let me just think about another example.
+Where's lottery?
+So you buy your power ball, right?
+So where's lottery for?
+Let's assume you put everything in lottery.
+So you're going to lose.
+So your expected value is very close to lose 100%.
+And your standard deviation is probably very close to 0.
+So you'll be here.
+So you're somewhere, oh, no, no, no, it's not exactly 0.
+So OK, fine.
+So maybe it's somewhere here.
+OK.
+So not 100%, but you still have a pretty small deviation
+from losing all the money.
+What is coin flipping?
+So let's say you decide to put all your money to gamble
+on the fair coin flip, fair coin.
+So expected return is 0.
+What is the standard deviation of that?
+Good.
+So 100%.
+So we kind of got the three extreme cases covered.
+OK.
+So where's US government bond?
+So let's just call it five year node or 10 year bond.
+So it should return better than cash with some volatility.
+Let's call it here.
+What is investing in startup venture capital fund?
+Like pretty up there, right?
+So you probably get a few very high return,
+but you can lose all your money.
+So probably somewhere here, we see.
+Buying stocks, let's call it somewhere here.
+Last application lecture, you heard
+about investing in commodities, trading gold, oil.
+So that has higher volatility, so sometimes higher returns.
+So let's call this commodity.
+And the ETFs is typically lower than single stock volatility,
+so because it's just like index funds, so here.
+Are there any other choices you'd like to put on this map?
+OK, so let me just look at what you came up with.
+Real estate, OK.
+Real estate, I would say, probably somewhere around here.
+Private equity, probably somewhere here.
+Or investing in hedge funds, right, somewhere.
+So I think that's enough example to cover.
+So now let me turn the table around and ask you a question.
+Given this map, how would you like to pick your investments?
+So you learn about the portfolio theory
+as a so-called rational investor.
+You try to maximize your return.
+At the same time, minimize your standard deviation, right?
+I hesitate to use the term risk, OK?
+Because as I said, we need to better define it.
+But let's just say you try to minimize this,
+but maximize this, the vertical axis.
+OK, so let's just say you're trying
+to find the highest possible return for that portfolio
+with the lowest possible standard deviation.
+So will you pick this one?
+Will you pick this one?
+OK, so then eliminate those two.
+But for this, that's actually all possible, right?
+So then that's where we learned about the efficient frontier.
+So what is efficient frontier?
+It's really the possible combination of those investments.
+You can push out to the boundary that you can no longer
+find another combination.
+Given the same standard deviation, you no longer
+have you can find a higher return.
+So you reach the boundary.
+And the same is true that for the same return,
+you can no longer minimize your standard deviation
+by finding another combination, OK?
+So that's called efficient frontier.
+How do you find an efficient frontier, right?
+That's what essentially those work were done.
+And I got them Nobel Prize.
+Obviously, it's more than that.
+But you get the flavor from the previous lectures.
+So what I'm going to do today is really reduce all these
+to the special case of two assets.
+Then we can really derive a lot of intuition from that.
+So we have sigma r.
+We're going to ignore what's below this now, right?
+We don't want to be there.
+And we want to stay on the upright.
+So let's consider one special case.
+So again, for that, let's write out for the two assets.
+So what is r of p?
+It's w1 r1 plus y minus w1 r2, right?
+Very simple math.
+And what is sigma p?
+So the standard deviation of the portfolio,
+or the variance of that which is a square,
+we know that's for the two asset class special case.
+So let me give you further restriction,
+which let's consider if r1 equal to r2.
+Again, here meaning expected return.
+I'm simplifying some of the notations.
+And sigma 1 equal to 0, and sigma 2 not equal to 0.
+What is rho?
+What is the correlation?
+0, right?
+Because you have no volatility on it.
+OK.
+So what is, so what's that?
+It's undefined.
+It's really undefined, yes, yeah.
+Yeah, there's no, yeah, that's right.
+OK, so let's look at this.
+So you have sigma 2 here, sigma 1 is 0,
+and you have R1 equal to R2.
+What is R of p?
+It's R, right?
+Because the weighting doesn't matter.
+So you know it's going to fall along this line.
+So here is when weight 1 equal to 0,
+so you weigh everything on the second asset.
+Here, you weigh the first asset 100%.
+So you have a possible combination along this line,
+along this flat line.
+So very simple, right?
+So I'd like to start with a really simple case.
+So what if sigma 1 also is not 0, but sigma 1 equal to sigma 2,
+and further, I impose the correlation to be 0, OK?
+What does this line look at?
+So I have sigma 2 equal to sigma 1,
+and R1 still equal to R2, so Rp still
+equal to R1 or R2, right?
+What does this line look like?
+So volatility is the same.
+Return is also the same of each of the asset class.
+You have two strategies or two instruments.
+They are zero-correlated.
+How would you combine them?
+So you take the derivative of this variance regarding
+to the weight, right?
+And then you minimize that.
+So what you find is, so at this point,
+is R1 equal to 0 or, I'm sorry, W1 or W1 equal to 1.
+You are at this point, right?
+Agree?
+If you choose either, you will be ending up
+the portfolio of exposure in terms of return,
+and variance will be right here.
+But what if you choose?
+So when you try to find the minimum variance,
+you actually end up, I'm not going to do the math.
+You can do it afterwards.
+You check by yourself.
+OK, you will find at this point,
+that's when they are equally weighted, half and half.
+So you get square root of that.
+So you actually have a significant reduction
+of the variance of the portfolio,
+by choosing half and half, zero-correlated portfolio.
+So what's that called?
+What's that benefit?
+Diversification, right?
+When you have less than perfectly correlated,
+positively correlated assets, you can actually
+achieve the same return, but having a lower standard deviation.
+Or say, OK, that's fairly straightforward.
+So let's look at a few more special cases.
+I want really to have you establish this intuition.
+So let's think about what if, in the same example,
+what if rho equals to 1, perfectly correlated?
+Then you can't, right?
+So you ended up just at this one point.
+Do I agree?
+OK.
+So what if it's totally negatively correlated,
+perfectly negatively correlated?
+What's this line look like?
+Right?
+So if you weight everything to one side,
+you're going to still get this point.
+But if you weight half and half,
+you're going to achieve basically zero variance.
+I think you showed that last time.
+You learned that last time.
+OK.
+And so let's look beyond those cases.
+So what now let's look at.
+So R1 is not equal to R2 anymore.
+Sigma 1 is equal to zero.
+There's no volatility of the first asset.
+So that's cash.
+OK.
+So that's a riskless asset in the first one.
+So let's even call it R1 is less than R2.
+So that's the, right?
+You have the cash asset, then you have a non-cash asset.
+Rho equal to zero.
+Zero correlation.
+So let's look at what this line looks like.
+So R1, R2, sigma 2 here.
+When you weight asset 2 100%, you're
+going to get this point, right?
+When you weight asset 1 100%, you're
+going to get this point, right?
+So what's in the middle of your return
+as a function of variance?
+Can someone guess?
+Try again?
+Yeah, I know.
+I know.
+Thank you.
+Are there any other answers?
+OK.
+Let me just derive very quickly for you, right?
+Sigma 1 equal to zero.
+Rho equal to zero.
+What's sigma p, right?
+And sigma p is essentially proportional to sigma 2
+with the weighting, OK?
+And what's R?
+R is a linear combination of R1 and R2.
+So it's still, so it's linear, OK?
+So because in these cases, you essentially return
+is a linear function.
+And the slope, what is the slope of this?
+Let's weight on the slope so we can come back to this.
+Because this actually relates back
+to the so-called capital market line or capital allocation
+line, OK?
+Because last time we talked about efficient frontier,
+that's when we have no riskless assets in the portfolio, right?
+Because when you add on cash, then you actually,
+you can select, you can combine the cash into the portfolio
+by having a higher boundary, higher efficient frontier,
+and essentially higher return with the same exposure.
+So let's look at a couple more cases that I will tell you.
+So I think let's look at, so R1 is less than R2,
+and the volatilities are not 0.
+Also, sigma 1 is less than sigma 2.
+But it has a negative correlation of 1.
+So you'll have asset 1, asset 2.
+And as we know, when you pick half and half,
+this goes to 0.
+So this is a quadratic function.
+You can verify and prove it later.
+And what if when rho equal to 0, and actually,
+so sigma 1 should be here, OK?
+So when rho equal to 0, the variance can no longer
+be minimized to 0.
+So this is your efficient frontier, this part.
+I think that's enough examples of two assets
+for the efficient frontier.
+So you get the idea.
+So then what if we have three assets?
+So let me just touch upon that very quickly.
+If you have one more asset here, essentially
+you can solve the same equations.
+And the special case, you can verify afterwards.
+All the volatilities are equal, and the zero correlation
+among the assets.
+You're going to be able to minimize sigma p equal to 1
+over the square root of 3 of sigma 1, OK?
+So it seems pretty neat, right?
+The math is not hard and straightforward.
+But it gives you the idea, how to answer your question,
+how to select them when you start with two.
+So why two assets are so important?
+What's the implication in practice?
+It's actually a very popular combination.
+A lot of the asset managers, they simply benchmark
+to bonds versus equity.
+And one famous combination is really 60-40.
+They call it 60-40 combination.
+60% in equity, 40% in bonds.
+And even nowadays, any fund manager,
+you have that people will still ask you
+to compare your performance with that combination.
+So the two asset examples seem to be quite easy and simple.
+But actually, it's a very important one to compare.
+And that will lead me to get into the risk parity discussion.
+But before I get to risk parity discussion,
+I want to reveal the concept of beta and the Sharpe ratio.
+So your portfolio return, this is your benchmark return of M,
+expected return.
+This is the Rf is the risk-free return.
+So essentially, your cash return.
+And the alpha is what you can generate additionally.
+So not to worry about these small other terms,
+or not necessarily small, but for the simplicity,
+I'll just reveal that.
+So that's your beta.
+What is your Sharpe ratio?
+OK?
+And you can, so sometimes Sharpe ratio
+is also called risk-weighted return, or risk-adjusted return.
+OK?
+And how many of you have heard Kelly's formula?
+So Kelly's formula basically gives you
+that when you have, let's say, in the gambling example,
+you know your winning probability is p.
+So this basically tells you how much to size up,
+how much you want to bet on.
+So it's a very simple formula.
+So if you have a winning probability of 50-50,
+how much you'll bet on?
+Nothing.
+So if you have p equal to 100%, you bet 100% of your position.
+If you have a winning probability of negative 100%,
+so what does it mean?
+That means your 100% probability of losing it.
+What do you do?
+You bet the other way around, right?
+You bet the other side.
+So when p equal to negative, I'm sorry.
+Actually, when p equal to 0, your losing probability
+becomes 100%, right?
+So you bet 100% the other way.
+OK?
+So that I leave to you to think about.
+That's when you have a discrete outcome case.
+But when you construct a portfolio,
+this leads to the next question is, in addition
+to the efficient frontier discussion,
+is that really all about asset allocation?
+Is that how we calculate our weights of each asset
+or strategy to choose from?
+The answer is no, right?
+So let's look at a 60-40 portfolio example.
+So again, two assets.
+Stock has, let's say, 60%, 40% bonds.
+So on this, so typically, your stock volatility
+is higher than the bonds.
+And the expected return is also higher.
+So your 60-40 combinations likely fall on the higher
+return and the higher standard deviation part
+of the efficient frontier.
+So the question was, so that's typically
+people do before 2000.
+You know, a real asset manager, the easiest way,
+or the passive way, just to allocate 60-40.
+But after 2000, what happened was,
+you know, when after the equity market peaked
+and the bond had a huge rally, right?
+As, you know, first, Greenspan cut interest rate
+and before the Y2K in the year 2000.
+You think it's kind of funny.
+At that time, everybody worried about the year 2000
+coming up, all the computers are going to stop working because all
+the software were not prepared for crossing this millennium event.
+So they had to cut the interest rate for this event.
+But actually, nothing happened.
+So everything was OK.
+But then left the market with plenty of cash,
+and also after the tech bubble bursted.
+So that was a good portfolio.
+But then, obviously, in 2008, when the equity market crashed,
+the bond market, the government bond, high-grade market,
+had a huge rally.
+And so that made people question that,
+is this 60-40 allocation of asset simply by the market value,
+the optimal way of doing it, even though you are falling
+on the efficient frontier.
+But how do you compare different points?
+Is that simple choice of your objectives, your situation,
+or there's actually other ways to optimize it?
+So that's where the risk parity concept was really.
+The concept has been around, but the term was really
+coined in 2005, so quite recently,
+by a guy named Edward Chen.
+He basically said, OK, instead of allocating 60-40 based
+on market value, why shouldn't we consider allocating risk?
+Instead of targeting return, targeting asset amount,
+let's think about a case where we
+can have equal weighting of risk between the two assets.
+So risk parity really means equal risk
+weighting rather than equal market exposure.
+And then the further step he took was he said, OK,
+so this actually is equal risk.
+So you have lower return and the lower risk,
+a lower standard deviation.
+But sometimes you will really want a higher return, right?
+How do you satisfy both?
+You know, higher return and lower risk.
+Is there a free lunch?
+So he was thinking, right?
+So there is, actually.
+So not quite free, but it's the closest thing.
+You probably heard this phrase many times.
+The closest thing in investment of free lunch is diversification.
+OK.
+And so he's using a leverage here as well.
+But let me talk a bit more about diversification,
+give you a couple more examples.
+OK.
+That phrase about the free lunch and diversification
+was actually from Markowitz, or people gave him that term.
+OK.
+But anyway, so let me give you another simple example.
+OK.
+So let's consider two assets, A and B. In year one, A goes up to,
+basically doubles.
+And year two goes down 50%.
+So where does it end up?
+So stalled with 100%, it goes up to 200%.
+Then you go down 50% on the new base.
+So it returns nothing, right?
+It comes back.
+So asset B in year one loses 50%, then doubles up 100%
+in the year two.
+So asset B, it basically goes down to 50%,
+and it goes back up to 100%.
+So that's when you look at them independently.
+But what if you had a 50-50 weight of the two assets?
+So someone is quick en masse can tell me what does it change.
+So A goes up like that, B goes down like that.
+Now you have a 50-50, A and B. So let's look at magic.
+So in year one, A, you have only 50%.
+So it goes up 100%.
+So that's up 50% on the total basis.
+B, you also weight 50%, but it goes down 50%.
+So you have lost 25%.
+So at the end of the year one, you actually,
+so this is a combined 50-50 portfolio, year one and year two.
+So you start with 100.
+You're up to 1.25 at this point.
+OK.
+So at the end of year one, you rebalance, right?
+So you have to come back to 50-50.
+So what do you do?
+So this becomes 75%, right?
+So you no longer have the 50-50 weight equal.
+So you have to sell A to come back to 50 and use the money to buy B.
+So you have a new 50-50% weight asset.
+Again, you can figure out the math.
+But what happens in the following year, when you have this move,
+this comes back 50%, this goes up 100%,
+you'll return another 25% positively without volatility.
+So you have a straight line.
+You can keep this two year.
+So that's so-called diversification benefit.
+And in the 60-40 bond market, that's really the idea people
+think about how to combine them.
+And so let me talk a little bit about risk parity
+and how you actually achieve them.
+I try to leave plenty of time for questions.
+So that's the return.
+And so let's forget about these.
+So let's leave cash here.
+OK.
+So the previous example I gave you, when you have two assets,
+one is cash, all one, the other is not.
+The other has a volatility, sigma 2, you have this point.
+And I said, what's in between?
+It's a straight line.
+That's your asset allocation, different combination.
+Did it occur to you, why can't we go beyond this point?
+So this point is when we weight w2 equal to 1, w1 equal to 0, right?
+That's when you weight everything into the asset 2.
+But what if you go beyond that?
+What does that mean?
+So OK.
+So let's say, can we have w1 equal to minus 1, w2 equal to plus 2?
+So they still add up to 100%.
+But what's negative 1 mean?
+Borrow, right?
+So you went short cash 100%.
+You borrowed money, you borrowed 100% of cash,
+then put it into to buy equity or whatever, risky assets here.
+So you have plus 2 minus 1.
+What does the return look like when you do this?
+So rp equal to w1 r1 plus w2 r2.
+So minus r1 plus 2 r2.
+That's your return.
+It's this point here.
+What's your variance look like or standard deviation look like?
+As we did before, right?
+So sigma p simply equal to w2 sigma 2.
+So in this case, it's 2 sigma 2.
+So you're two times more risky, two times as risky as the asset 2.
+So this introduces the concept of leverage.
+Whenever you go short, you introduce leverage.
+You actually, on your balance sheet,
+you have two times of asset 2.
+You're also short one of the other instrument, right?
+So that's your liability.
+So your net is still 1.
+So what this risk parity says is, OK,
+so we can target on the equal risk weighting,
+which will give you somewhere around, let's call it 25%,
+25% bonds, 25% equity, 75% of fixed income.
+So in other words, 25% of stocks, 75% of bonds.
+So you have lower return.
+But if you leverage it up, you actually
+have higher expected return given the same amount
+of standard deviation you achieve by leveraging up.
+Obviously, you leverage up, right?
+That's other implication of that.
+We haven't talked about the liquidity risk,
+but that's a different topic.
+So what's your Sharpe ratio look like for risk parity portfolio?
+So you essentially maximized the Sharpe ratio,
+or risk adjusted return, by achieving the risk parity
+portfolio.
+So 60-40 is here.
+You actually maximize that.
+And this leverage matter, when you leverage up,
+the Sharpe ratio change or not?
+So let's look at that straight line, this example.
+OK.
+So we said Sharpe ratio equal to, right?
+So rp, what is sigma p?
+It's 2 sigma 2, right?
+When you leverage up.
+So this equals to r2 minus r1 divided by sigma 2.
+So that's the same as you at this point.
+So that's essentially the slope of the whole line.
+It doesn't change.
+OK.
+So now you can see the connection between the slope
+of this curve and the Sharpe ratio,
+and how that links back to beta.
+So let me ask you another question.
+When a portfolio has higher standard deviation of sigma p,
+will beta to a specific asset increase or decrease?
+So what's the relationship intuitively between beta?
+So let's say, look at the 60-40 example.
+OK.
+Your portfolio, you have stocks, you have bonds in it.
+So I'm asking you, what is really
+the beta of this 60-40 portfolio to the equity market?
+When equity market becomes, when the portfolio becomes more
+volatile, is your beta increasing or decreasing?
+So you can derive that, I'm going to tell you the result.
+But I'm not going to do the math here.
+So beta equals to, in this special case,
+is sigma p over sigma 2.
+OK.
+All right.
+So so much for all these.
+I mean, it sounds like everything is nicely solved.
+And so coming back to the real world.
+And let me bring you back.
+OK.
+So are we all set for portfolio management?
+You know, we can program, make a robot to do this.
+Why do we need all these guys work on the portfolio management?
+So why do we need anybody to manage a hedge fund?
+You can just give money, right?
+So why do you need somebody, anybody to put together?
+Anyone heard about the London Millennium Bridge?
+So it was bridge built around that time
+and thought it had the latest technology
+and would really perfectly absorb.
+You know, you heard about soldiers marching across the bridge
+and across the bridge.
+When everybody's walking in sync, your force gets synchronized.
+Then the bridge was not designed to take that synchronized force.
+So the bridge collapsed in the past.
+So when they designed this, they took all that into account.
+But what they hadn't taken into account
+was the support of that is actually
+so they allow the horizontal move to take that tension away.
+But the problem is when everybody sees more people walking in sync,
+then the whole bridge starts to swell, right?
+Then the only way to keep a balance for you standing on the bridge
+is to walk in sync with other people.
+So that's a survival instinct.
+And so I got this, I mean, essentially my friend,
+the Fidelity, Ran Chan, Dr. Ran Chan brought this up to me.
+He said, how do you think about the portfolio risk, right?
+This is what happened in the financial market in 2008.
+When you think you got everything figured out,
+you have the optimal strategy.
+When everybody starts to implement the same optimal strategy
+for your own as an individual, the whole system is actually
+not optimized.
+It's actually in danger.
+OK.
+So you can try, you can look at, I mean,
+there's actually a book written on this as well.
+But the phenomena here is nothing new.
+But when he did this, what's that mean?
+When he actually raised that thing on the plate
+and put it on the Coke cans, what happened?
+Why is that so significant?
+They are connected, right?
+So they are interconnected.
+Before they are individuals.
+Now they are connected.
+And why did I show you the London Bridge and this
+at the same time?
+What's this to do with portfolio management?
+What's this to do with portfolio management?
+Very well said.
+So if you're looking for this stationary best way
+of optimizing your portfolio, chances are everybody else
+is going to figure out the same thing.
+And eventually you end up in this situation
+that you actually get killed.
+OK.
+So that's the thing, the last thing.
+What you learn today, what you walk away with this today,
+is not what I want you to know that all the problems are solved.
+Right?
+So you say, oh, the problem is solved.
+Nobel Prize were given.
+So let's just program them.
+No.
+You actually, it's a dynamic situation.
+You have to.
+So that makes the problem interesting, right?
+As a younger generation, you're coming to the field.
+The excitement is there are still a lot of interesting problems
+out there unsolved.
+You can beat the others already in the field.
+And so that's one takeaway.
+And what are the takeaways, you think, by listening to all these?
+Diversification is a free lunch.
+Yeah, so not so free, right, in the end.
+It's free to a certain extent, but it's something.
+You know, it's better than not diversified.
+It depends on how you do it.
+But there is a way you can optimize.
+And so I want to leave it with you.
+I actually want to finish a few minutes earlier
+so that you can ask me questions.
+You can ask.
+You know, it's probably better to have this open discussion.
+And so I want you to walk away to really keep in mind
+is in the field of finance, and particularly
+in the quantitative finance, it's not mechanical.
+It's not like solving physics problems.
+It's not like you get everything figured out.
+It becomes predictable, right?
+So the level of predictability is actually very much linked
+to a lot of other things.
+Physics, you solve Newton's equations.
+You have a controlled environment,
+and you know what you're getting in the outcome.
+But here, when you participate in the market,
+you are changing the market.
+You're adding on other factors into it.
+So think more from a broader scope point of view
+rather than just solve the mathematics.
+That's why I come back to the original.
+If you walk away from this lecture,
+you'll remember what I said at the very beginning.
+Solve it.
+So that's why I can come back to the general
+psychosis.
+It's not easy to go back.
+But I think it's something that can help you
+do.
+So that's it.
+Solving problems is about observe, collecting data,
+building models, then verify, and observe again.
+OK?
+So then with that, I end right here.
+So questions?
+Does this kind of sound like a huge population,
+and you have no stable equilibrium?
+Does it have anything to do with game theory, by any chance?
+It has a lot to do with game theory,
+but not only to game theory.
+So game theory, you have a pretty well-defined set of rules.
+Then two people play chess against each other.
+That's where a computer actually can become smarter, right?
+So in this market situation, you have so many people
+participating without clearly defined rules.
+There are some rules, but not always clearly defined.
+And so it's much more complex game theory, but it's part of it.
+Yeah.
+Dan?
+Yeah.
+Can you talk maybe about why some of the risk parity portfolios
+did so poorly in May and June when rates started to rise,
+and what other helps them to do that?
+Good question.
+So as you can see here, what the risk parity approach does
+is essentially to weight more on the lower volatility asset.
+In this case, the question is, how
+do you know which asset has low volatility, right?
+So you look at historical data, which you conclude bonds
+have the lower volatility, so you overweight bonds.
+That's the essence of them, right?
+So then when bonds start to sell off after Bernanke,
+Fed Chairman Bernanke said he's going to taper quantitative easing.
+So bonds from a very low high yield, a very low yield level,
+the yield went much higher.
+Interest rate went higher.
+Bonds got sold off.
+So this portfolio did poorly.
+So now the question is, does that prove risk parity approach
+wrong, or does it prove right?
+Does the financial crisis of 2008 prove the risk parity approach
+a superior approach, or does the June, May experience prove this
+as a less favored approach?
+What does it tell us?
+I mean, think about it, right?
+So it really is inconclusive.
+So you observe, you extrapolate from your historical data,
+but what you are really doing is you try to forecast volatility,
+forecast return, forecast correlation, all based on historical data.
+It's like, a lot of people use that example.
+It's like driving by looking at the rear view mirror.
+That's the only thing you look at.
+You don't know what's going to happen in front of you.
+Yeah, you have another question?
+Like obviously, people are still playing a similar game.
+Very much true.
+Why, right?
+So you said people should be smaller than that.
+It's very difficult to discover new asset classes.
+It's also very difficult to discover, to invent new strategies,
+and which you have a better winning probability.
+The other risk, the other very interesting phenomena is
+most of the traders and the portfolio managers, the investors,
+they are

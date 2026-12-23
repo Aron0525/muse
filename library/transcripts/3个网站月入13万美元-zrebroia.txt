@@ -1,0 +1,293 @@
+All right so this video is very much overdue and I apologize for that especially if you guys are in
+the discord community. I have been talking about making this video for a while now. I had something
+ready to post a while ago and I was about to publish it but I went through the video and I felt
+like it was very disorganized and it definitely wasn't my 100% effort. And so again I do apologize
+for the delay of this video but for those of you guys who may be watching me for the first time or
+don't know what I do I trade something called meme coins. And I know for a lot of you guys who
+are watching this video you instantly want to click off because you just heard the word meme
+coin. But I'm here to tell you that every space has its risks but there are kids my age even younger
+than me that are making millions of dollars a year doing this and if you learn how to play the game
+properly you can make a lot of money. But that's completely besides the point that's for another
+video. Today's video I'm going to be talking about the apps and tools or websites whatever you want
+to call it that I currently use to generate around a hundred thousand dollars a month in profit. But
+I'm going to just take you guys over to the desktop real quick so let's move you guys over.
+All right so I now have you guys over at the desktop for the majority of the video I am going
+to be just kind of like looking in this direction because this is where my monitor is. But I'm going
+to kind of just hop right in and the three platforms that I'm going to be talking about is an app called
+Axiom, FOMO and J7 Tracker. All three of these apps are very detrimental in how I actually produce
+over six figures and profit a month trading and developing meme coins. Just to show you guys
+proof I'm just going to go ahead and show you guys my P&L calendar for the month which is around
+90,000 dollars in profit so far in just two weeks. So now that we have gotten that out of the way I'm
+going to go ahead and just hop right in with the first app slash website called Axiom. So Axiom
+is the trading terminal where you are able to buy and sell new pairs final stretch and migrated tokens.
+As you can see here new pairs is going to be the coins that are just getting made as you can see
+here this token heart came out 13 seconds ago. Final stretch coins are coins that haven't migrated over
+to a new liquidity pool which is like the simplest way to put it. I'm not going to go too into detail
+about it just because it's really not that important but as you can see here Katie the eagle
+has just come out a minute ago and it's already at 20,000 market cap. Once it hits 30.9 thousand
+dollars in market cap it'll go ahead and migrate to a new liquidity pool that is much bigger. But again
+these are tokens that haven't reached that point yet. So as you can see there it just hit 30.9
+thousand dollars in market cap so you get this migration sticker here which then migrates the token
+to the migrated section. The actual ceiling for the migration cap changes depending on the price of
+sole that also goes with the floor. The floor price will also change if sole goes lower or higher. It's
+not really that important but it does affect the actual price of each token. But that is pretty much
+the most basic part of Axiom as far as just looking at the scope. We have a lot of things to talk about
+as far as Axiom alone and I'm going to jump into everything for this video. So it is going to be
+a little longer. Make sure you guys have a notepad and are writing stuff down. The next thing that I
+want to get into is something called filters. So if you go here you can actually filter out depending
+on certain metrics or protocols or chains that you want to trade. And everyone always asks what
+filters do you use? And I'm here to tell you that everyone uses different filters. It kind of has to
+cater towards your own trading style whether you want to trade new pairs or you want to trade more
+pre-migration or you want to blast high caps. It's different for everyone. But I'm going to just go
+ahead and show you what I use. I personally do not trade new pairs at all. I try to stay away from them
+and I'm going to go ahead and explain why. One of the biggest mistakes that I see a lot of new people
+trying to get into the space make is they try to copy the top traders like Scented, DV or Cupsi. The
+reason why it's pretty much impossible to do that is simply due to the fact that these three traders
+are probably some of the most tracked wallets on chain and they're copy traders. By no means am I
+taking any credit away from these guys. These guys are the fastest and smartest traders that
+I personally ever see on the blockchain and they have these copy traders and are tracked for a reason.
+But think about it this way right? A new coin comes out and if I were to buy the coin I wouldn't
+be able to move the coin at all. Instead I would have to do the research make sure it's legit and then buy
+the coin. But traders like Cupsi, DV and Scented have so much copy traders or EL that they're able
+to actually buy the coin and then have the time to do the research without being down money. That's
+like the biggest difference as far as a new trader and these traders that are copy traded or tracked. So
+when you're first getting into coins, unless you have the intuition of Jesus Christ himself, I would
+personally stay away from new pairs. Instead I would stick to maybe final stretch tokens or migrated tokens.
+But now that we have that out of the way, I'm going to go ahead and just explain my filters. I'm not
+saying that you guys should copy them. It's going to change depending on how you trade again. As far as
+new pairs, I pretty much don't have any filters besides the actual launch pads that I want to see.
+The only launch pads that you should really look at is pump and make sure you have the off chain and
+cashback mode on bonk. Right now stonk fun is getting a lot of volume and bonkers, but honestly,
+you don't even need to have this on either and everything else I kind of have off besides the
+radium launch pad. I actually don't know why I have that on it. Just sometimes there's some tokens that
+get motion. Now for final stretch, I actually do have a few filters that I use. I have the same
+things on pump, off chain mode, cashback mode. I have bonk enabled as well, bonkers, stonk fun,
+and then nothing else after that. For quote tokens, I have them all on. For metrics,
+I have a minimum market cap of $10,000, meaning that the token has to have a minimum market cap
+of $10,000 and up in order to actually show up on my scope. Global fees paid, I have for 0.1.
+This is just to kind of filter out a lot of the rugs or honeypot tokens where it has no volume,
+and so if it doesn't have any volume, it's not going to show up on my scope, preventing my scope
+from having a bunch of rugs. For migrated pairs, I have minimum volume of $30,000 and I have the same
+global fees paid, and as far as the actual protocols and stuff, it's all the same. But as far as the
+pulse, that is pretty much it. That is, again, probably some of the most basic stuff that is
+just going to come with experience. It's not something that you can just put a perfect filter
+on and every coin on the scope is good. It just doesn't work that way. Now, the Discover tab,
+I honestly don't really use at all. I'm sure there's a couple of people out there that use
+this tool. It shows the top and trending coins right now, but you should be able to just tell
+that off of the pulse. If you're not able to, it's just an experience thing. You guys need to put
+your time in and get experience just from putting hours in every single day. Now, the next thing that
+I want to talk about is the wallet tracker. This is probably one of the most important things
+as far as finding tokens early or knowing a token is good. And that is by tracking some of the best
+wallets on chain. If you guys look through my wallet tracker, you guys can see that I have
+hundreds and hundreds of wallets saved. And the reason being is because the scope only shows so
+many tokens. There are thousands of tokens getting developed pretty much every single minute. And it's
+literally impossible as a human to track everything. And so the tracker kind of acts like more eyes for you.
+These people are also some of the top traders on chain. So sometimes these people could have
+insider information and they're buying tokens early. And if a token that you're in just starts to wick
+randomly, it's probably because one of these wallets has bought the coin and it's good to know who is
+buying your coins. Every time that someone buys a token on my wallet tracker, it shows up as a
+notification just like this right here. This guy named Slinger, who is a really known dev, just removed
+liquidity from this coin called the keyness right here. Another notification just popped up and that
+is rat wizard. So it's just good to know who is buying these coins. This wallet tracker is completely
+custom to me. It's wallets that I've found and tracked and just added into the list over the past
+year and a half. If you guys do want to find good wallets to track, if you just go ahead and go over
+to this kale wells button right here, these are going to be some of the best traders on chain. I
+don't recommend tracking every single one of these people. A lot of them are just offline, but for a lot
+of these guys, I would definitely track, especially these guys up here. If you see wherever these blue
+stars are, these are the people that I track. So if you guys want to do the same thing, go ahead.
+As far as the monitor and the transfers, I don't really look at it too much. This is something that I
+want to pay attention to the most, which is the live trades. A lot of people like to have this off
+on the side. A lot of people actually do this. I personally don't do this, but if you go ahead and
+click the wallet tracker button down here, you can go ahead and move this to a certain side of your
+pulse to where you can see the wallet tracker. Just go to trades. It's going to show all the stuff here.
+I personally just don't use it just because I honestly don't trade too much. I mainly dev coins, but
+that's also a really good thing that you guys should do is just put it on the side so you can see
+everything along with your pulse. And again, guys, it is going to be pretty much impossible
+for me to go over every single little detail like the quick buy button here and all these little things.
+But as far as the tracker list, that pretty much covers it. There's not really much to talk about
+other than I know that it's very, very important. And if you find good wallets, make sure you track
+them. Now, pretty much the last thing that I want to go over as far as Axiom before I go into details of
+what I'm looking for in my head is the wallet section. This section is pretty self-explanatory.
+If you want to create a new wallet, you could create one here. You could create groups, which
+helps you separate certain wallets into certain groups, create a vanish wallet, which I personally
+just don't use at all. So I'm not really going to explain it. If you want to import a wallet from
+another terminal, go
+ahead and click import and then it'll ask for your private key if you want to export and it could do
+the same thing the spot button is where it's going to show pretty much your pnl and everything else
+and if you click this calendar button it's going to allow you to see your 30-day pnl which is the
+same thing for these buttons over here seven day 30-day max perpetuals and predictions this is just
+pnl for perpetuals and predictions which i personally have never used on the actual axiom
+thing but you are able to trade prediction markets on axiom and also perpetuals but that pretty much
+goes over the functionality of axiom i think the last thing that i want to go over real quick is
+just the actual pulse settings if you want to customize the actual colors of the screen you
+can go to this bottom right button where it says customize theme and you could click all these type
+of presets that they've made for you just depending on what you like you could also do custom presets
+and then default it off of something else but i personally just stick on astro just because i
+feel like it's the easiest to see it's all personal preference so whatever you guys want to do but now
+let's get down to the nitty-gritty everyone is always asking me what are you looking for in a
+token what makes a token good how do you think of good ideas to develop on the blockchain and it honestly
+all comes down to your ability to pay attention to what is going on in the market all the new viral
+memes that are coming out that are starting to go viral and your ability to also just predict market
+sentiment and what's going on now a lot of that is pretty confusing and it's very very generalized
+something that i do to actually kind of get an idea of what's going on on chain is i head over to
+deck screener.com i click the solana button here and i take a look at the top performing coins on the
+solana blockchain the reason why i'm doing this is to kind of see if there's some sort of meta or
+trend that's going on and if i'm able to follow those trends and think of a good derivative or
+beta to the main runner then there is opportunity there for you to either dev a coin or buy the coin
+when it comes out kind of just predict it but as far as coming up with ideas and things to buy or
+develop there's no secret formula to it it's your ability to pay attention to the market and what is
+doing well and what's not so instead of just buying something because it's cute or because you think
+it's funny those two together are not good enough reasons for a token to just go sure sometimes it
+happens but statistically it just doesn't work out that way but let's just take a look at the top coin
+on final stretch here big coraro i'm not sure if that's how you say it or not but we'll go ahead
+and click into the token and kind of just see what it's about but if we go ahead and hover over the
+tweet they're saying that this is probably the biggest meme i have seen in a while this feels like
+a new tongue tongue tongue so so me being in the space for a while i know what he's talking about
+the triple t meme which went like very very high and so this is sort of like a beta to that i guess
+so they're saying that it feels like a new tongue tongue tongue so like a brain rot meme and it's
+getting posted by so many big meme accounts my whole tiktok feed is full of big coraro my whole tiktok
+feed is full of these croc memes the name is big coraro proof here he provided tiktok links to provide proof
+and a screenshot so this meme right obviously in my head i'm already thinking okay if i did the
+due diligence and i went on the tiktok and i see that it's super duper viral i see that the image
+is pretty funny and the meme ability is pretty much limitless meaning that anyone can take a picture
+of this bird put it in an ai generator and make their own meme so the meme ability is infinite i can
+make an infinite amount of memes from this now do i think this is going to go multi multi multi m's
+probably not the only caveat for these memes to actually run that hard is if big accounts like i
+don't know the white house or elon musk or something interacts with one of these memes for
+example the penguin meme then the hill is penguin or in the action penguin whatever i don't even know
+how to say it but the reason why that ran so hard was it was already viral everyone was talking about
+it then we had white house tweet about it we had all these massive accounts tweet about it and that
+was a catalyst that sent that coin over a hundred million dollars in market cap but that is what
+you're looking for in these tokens is attention virality and further mind share if you can find
+coins early that are like that then you have a very good chance of making a lot of money with a
+little bit of conviction coins don't only go because they are memes for example the fifa world cup isn't
+exactly a meme it's a massive world event but because everyone is talking about it that is where all the
+attention is that is why there was a fifa coin that went very very high that is because all the attention
+is towards fifa you have to think the same way for the meme scope wherever all the attention is going
+towards that's where all the money is going as well so don't just think oh this animal is cute
+or this dog is funny this meme is funny you have to think in ways of virality mind share and attention
+but that is pretty much what i look for whenever it comes to coins i know that isn't very detail
+specific but but honestly there is no better explanation than to actually pay attention to
+everything that is going on it's your job to know the internet culture what has ran before and you
+should always be paying attention to what's happening on chain this is why it's so important
+for you guys to sit on chain every single day and know what's happening now the next app that i want to
+talk about is an app called fomo this is mainly a mobile app but i also use it on the actual desktop
+but yes this app is another app that helps you buy and sell meme coins and you may be asking why would
+you not just buy and sell meme coins on axiom and why do you buy them on fomo why do you use two
+different ways to actually buy tokens being able to buy and sell good meme coins is just part of the
+equation to making a lot of money in this space the other part is building social presence this is why
+it's so important for you guys to have a social media account and build some sort of following it's
+not necessary i know a lot of people that are unknown in the space making millions and millions of
+dollars but it literally cannot hurt for you to start building a social presence and that is what i think
+fomo is awesome for as you can see here they have a mobile app it's just called fomo on the app store
+it's really easy to install especially if you're from the united states again this is only for people
+from the united states but i'm going to show you guys how to trade on axiom from your phone as well
+at the end of the video but the reason why i talk about this app so much is because of how
+easy it is for you guys to build a social presence and also trade along with your friends just from
+your phone they make it so easy for you guys to buy and sell meme coins as well you can literally
+use apple cash to deposit crypto and start trading right away so i now have you guys over at the
+actual fomo page for desktop version i already made a video of the mobile version a while ago it's pinned
+to my x profile so you guys could go check that out if you guys want to as well but i want to show
+you guys how i utilize axiom and fomo at the same time so usually i am looking for coins on axiom first
+right let's say i find this big choreo meme very funny and it is actually starting to rip off from
+when i first was looking at it when i saw it it was at like 24 000 market cap and now it's pretty much
+almost at a 3x but again you're like jayrus why would you not just buy the token right now like i
+could buy the token just from clicking this but the reason for fomo is to build social presence for
+everyone that follows me on the fomo app if i go ahead and go to the ca and i look it up i go ahead
+and copy it and paste it here the token is going to show up right there and i can buy and sell the
+meme coin from here when i buy it everyone that follows me is going to be able to see exactly how
+much i buy and where i buy not only that i'm also able to provide an actual thesis which is not something
+that you could do on axiom this kind of tells everyone that's looking on fomo why you think it's
+a good token and it could be a reason why people buy it on top of you but as far as a social media
+platform that involves trading with your friends and building a sort of community around your own
+account fomo is definitely the best way to do that and i know a lot of you guys don't have a you know
+desktop setup to trade out and if you're mainly trading from your phone this is by far the best
+way to do it if you guys also go over to the token sections in the top left here you can go to the
+graduated tab and this is going to show you all the tokens that hit the graduated scope which again
+are coins that i would recommend a lot of you guys who are just getting into the space
+to stick with and so you can see all the new coins that are coming out that are graduating
+and these are coins that are more established they're not like new pairs where you can lose 30
+and literally a blink of an eye if you go ahead and go into the coin you can see that this coin is
+just ripping face i'm not sure why what this is it's a bnb pair it seems like but something else
+that's very very cool with fomo is that it also gives you warnings about the token whether it has low
+liquidity or just warnings like that in general to keep a lot of you guys who are just getting into
+the space safe but if a lot of you guys again are trading on mobile i think this is the best app
+as far as buying and selling meme coins in the easiest fashion also not to mention i'm gonna
+have all of these links to all these apps posted in the reply section of this video a lot of them
+are going to be under my referral if you guys want to show me support that's an awesome way to do it
+you guys don't have to if you want to just do it without my referral code go ahead and look up the
+app and then make your account from there the other thing about fomo that's really cool is the
+leaderboard this is where you can see the people that are making the most amount of money using the
+fomo app as you guys can see this guy named king made 307 000 in the past 24 hours trading on this
+app exactly that just kind of blows it away for me that like is literally insane congrats to that guy
+but it lets you also follow these people so that way when you follow them you can track all of their
+trades and get a mobile notification whenever they make a trade whether that's buy or sell if you also
+go to the feed this is going to show you everything of all the people that you follow and what they're
+doing but this is why i think it's so important to have this app especially if you are just getting
+into the space just because of how easy it is for you guys to track some of the best people on chain
+by no means am i saying that you should copy trade these guys you guys should always do due diligence
+when you're looking into these coins but if you're just getting started for sure if you're just a
+mobile trader this is the way to do it
+you
+but the next tool that i want to show you guys is something that is very very very important when it
+comes to getting information as fast as possible and also deploying your own tokens now the app
+that i'm actually talking about or website per se it's actually not a mobile app it's more of a
+website is the website called j7 tracker so if you take a look here this is a twitter monitor they
+already have a database of all these accounts that post really good tweets and whenever someone like
+elon musk or donald trump decides to tweet it instantly shows up here if you go to the deploy
+settings and you go to tracker you can actually customize how these tweets will look on the
+tracker for example whenever elon musk tweets i have it set to a blue highlight and a specific
+sound so whenever elon musk tweets it's going to pin it to the top it's going to be highlighted in
+blue and it's going to play a certain sound in my ear so i know to look as soon as it comes out the
+reason being this is so important is let's just say that elon musk was to post a ca i would instantly
+get a notification if i go on the scope i will know in that split second that he just posted a
+tweet that is your biggest advantage and you're going to copy that ca paste it in and you're just
+going to blast as much money as possible into the coin this is how you're going to get the
+information the fastest and know what's going on on twitter as fast as possible this is completely
+free to use as well but not only that it's also a way for you guys to deploy tokens very very
+easily so if you guys go ahead and go to deploy settings and you go to your wallets here you can
+import your dev wallet and your sidewallets as you wish create this create a new token here this is
+where you can create tokens on multiple chains very very easily so you can put the token name which i'm
+just going to put jrus jrus and put a website put a website pick a photo that it recommends or if you
+want to upload your own you simply just have to drag it in just like this and you can use that image
+if you want to use pump fun or usd1 or bonk you could switch that as well let's just use pump fun
+for this example you could do cashback and then if you want to do zero blocks you can what this means
+is that it can guarantee you first transactions in your token so if you want to do your sidewallets
+you can use them here and you could just click whichever ones that you want but one dev tip is i
+think you guys should be very careful with how much you actually use as far as the bundle it's very
+easy for people to see your bundle especially on your coin and it could scare a lot of people away
+from buying it and you guys must be very very respectful on the chart as much as these tools
+are meant for you to make more money you also still need to be respectful about other buyers and not
+make your chart look really really stupid but again that's all up to you you're actually able to bundle
+up to nine wallets meaning that you can get the guaranteed first nine transactions but again i get
+i get this question a lot how do you find good narratives to dev and again that's all going to
+come down to your brain how you're able to come up with certain narratives and also pay attention to
+what's going on in the market again you guys want to pay attention to the three things that i gave you
+is attention virality and memeability also a really cool feature is let's say someone dev the
+coin like honeypot and they decided to spell it wrong and there's an error and it's running if you go ahead
+and copy the ca post it here and then post the ca and it's going to load all the token information
+and you could fix the name like let's say it was spelled like this and it was wrong and you're like
+oh my god he spelled it wrong and it's running we got to do it the right way and then you would type in
+the right name and then you could instantly click deploy right up here is going to be the actual wallet
+that it's going to deploy from so if i wanted to deploy from like my main wallet for example it would
+deploy from there as soon as i click this button right here but i'm not going to show you just
+because i don't want to just have some random coin right now but as far as j7 tracker that is pretty
+much the only things that i actually use it for but it is so so important whenever you guys are
+trading so please make sure you guys actually get on this app and use the twitter monitor because it
+is going to be a massive advantage for you guys who are just getting into the space and it's
+something that everyone even the top traders are still using to this day but that pretty much
+wraps up this entire video i went into as much detail as possible as far as axiom fomo and j7
+i know i said that i was going to explain how you guys could actually use axiom on your phone and it's
+actually very very easy to do all you have to do is download the phantom app which is right here and
+then you go to the search bar in phantom and you look up axiom trade and then from there you just have
+to make sure that you're actually logged into the correct wallet that you use to sign into axiom on your
+desktop and then you could literally trade strictly from your phone on axiom and this is for people
+who aren't able to download fomo because you guys are not from the us but again all of these links
+are going to be posted in the reply section of the video i'm going to post this on youtube and x and
+if you guys want to support all the links are going to be my referral links and it'd be awesome
+if you guys would do that but again you guys don't have to all you have to do is look up the name of
+the platform and just create your account from there but if you guys have any questions you guys could go
+ahead and also join my discord server it's completely free you guys could ask me questions
+there also meet new people network with new people but i'll catch you guys in the next video and as i
+get more updated tools and i learn new things i'm also going to constantly post about them but
+i'll catch you guys in the next video

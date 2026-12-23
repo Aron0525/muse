@@ -35,12 +35,13 @@ main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
 #reader blockquote{border-left:3px solid var(--accent);margin:1em 0;padding:.2em 1em;color:var(--muted)}
 #reader a{color:var(--accent)}#reader img{max-width:100%}
 .back{margin-bottom:12px}
-.readerBar{position:sticky;top:0;background:var(--bg);padding:10px 0;margin-bottom:4px;display:flex;gap:8px;z-index:6}
+.readerBar{position:sticky;top:0;background:var(--bg);padding:10px 0;margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap;z-index:6}
 .readerBar .back{margin-bottom:0}
 body.reading header{display:none}
 #syncBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
 #syncBar input{flex:1;min-width:150px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:13px}
 #syncBar button{padding:6px 12px;font-size:12.5px}
+#reader .tr{margin:0 0 .55em}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -75,6 +76,8 @@ body.reading header{display:none}
 <div class="readerBar">
 <button class="back" id="back">← 返回</button>
 <button class="back" id="readerFav">收藏</button>
+<button class="back on" id="tabReport">报告</button>
+<button class="back" id="tabTranscript">转录原文</button>
 <a class="back" id="readerDl" href="#" download style="padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:13.5px;text-decoration:none">下载 MD</a>
 </div>
 <div id="reader"></div>
@@ -87,6 +90,7 @@ const GH_REPO='Aron0525/muse',GH_STATE_PATH='library/state.json';
 let state={};try{state=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 let genNotes={};try{genNotes=JSON.parse(localStorage.getItem(LSG)||'{}')}catch(e){}
 let repoItems=[],items=[],filter='all',currentPath=null,listScroll=0,pushed=false,onlyNew=false,busy=false;
+let readerTab='report',reportCache={},transcriptCache={};
 const $=s=>document.querySelector(s);
 function save(){localStorage.setItem(LS,JSON.stringify(state));scheduleSync()}
 function touch(path,patch){state[path]={...(state[path]||{}),...patch,ts:Date.now()};save()}
@@ -351,6 +355,52 @@ function render(){
   const favN=items.filter(it=>(state[it.path]||{}).fav).length;
   $('#stat').textContent='共 '+items.length+' 份（报告 '+items.filter(i=>i.type==='report').length+' · 整理笔记 '+items.filter(i=>i.type==='note').length+'）· 收藏 '+favN+' · 已读 '+readN+' · 显示 '+shown.length;
 }
+function transcriptHtml(src){
+  return src.split(/\r?\n/).map(l=>l.trim()).filter(Boolean)
+    .map(l=>'<p class="tr">'+esc(l)+'</p>').join('')||'<p>原文为空。</p>';
+}
+function syncReaderTabs(it){
+  $('#tabReport').classList.toggle('on',readerTab==='report');
+  const tb=$('#tabTranscript');
+  const has=!!(it&&it.transcript);
+  tb.disabled=!has;
+  tb.textContent=has?'转录原文':'无原文';
+  tb.classList.toggle('on',readerTab==='transcript'&&has);
+}
+async function showReaderTab(tab){
+  const it=items.find(i=>i.path===currentPath);if(!it)return;
+  if(tab==='transcript'&&!it.transcript)return;
+  readerTab=tab;syncReaderTabs(it);
+  const dl=$('#readerDl');
+  if(tab==='transcript'){
+    dl.textContent='下载原文';
+    dl.href=it.transcript.split('/').map(encodeURIComponent).join('/');
+    dl.download=it.transcript.split('/').pop();
+    if(transcriptCache[it.path]==null){
+      $('#reader').innerHTML='<p>加载原文…</p>';
+      try{
+        const r=await fetch(dl.href);if(!r.ok)throw new Error(r.status);
+        transcriptCache[it.path]=await r.text();
+      }catch(e){
+        if(currentPath===it.path&&readerTab==='transcript')
+          $('#reader').innerHTML='<p>原文读取失败（'+esc(String(e.message||e))+'）。</p>';
+        return;
+      }
+    }
+    if(currentPath===it.path&&readerTab==='transcript'){
+      $('#reader').innerHTML=transcriptHtml(transcriptCache[it.path]);window.scrollTo(0,0);
+    }
+  }else{
+    dl.textContent='下载 MD';
+    if(it.generated){
+      dl.href=URL.createObjectURL(new Blob([genNotes[it.sourcePath].content],{type:'text/markdown'}));
+      dl.download=baseName(it);
+    }else{dl.href=itemUrl(it);dl.download=baseName(it)}
+    if(reportCache[it.path]!=null){
+      $('#reader').innerHTML=md(reportCache[it.path]);window.scrollTo(0,0);
+    }
+  }
+}
 function syncReaderFav(){
   const on=!!(currentPath&&(state[currentPath]||{}).fav);
   $('#readerFav').classList.toggle('on',on);
@@ -365,8 +415,9 @@ function showList(){
 async function openItem(path,push=true){
   if(push&&currentPath!==path){listScroll=window.scrollY;
     history.pushState({view:'item',path:path},'','#/item/'+encodeURIComponent(path));pushed=true;}
-  currentPath=path;syncReaderFav();
+  currentPath=path;readerTab='report';syncReaderFav();
   const it=items.find(i=>i.path===path);
+  syncReaderTabs(it);$('#readerDl').textContent='下载 MD';
   const dl=$('#readerDl');
   if(it&&it.generated){
     dl.href=URL.createObjectURL(new Blob([genNotes[it.sourcePath].content],{type:'text/markdown'}));
@@ -380,8 +431,9 @@ async function openItem(path,push=true){
   try{
     if(!it)throw new Error('条目不存在');
     const text=await fetchItemText(it);
+    reportCache[path]=text;
     if(currentPath!==path)return;
-    $('#reader').innerHTML=md(text);
+    if(readerTab==='report')$('#reader').innerHTML=md(text);
     touch(path,{read:true});
   }catch(e){if(currentPath===path)$('#reader').innerHTML='<p>读取失败（'+esc(String(e.message||e))+'），可点上方下载按钮直接下 MD。</p>'}
 }
@@ -409,6 +461,8 @@ document.addEventListener('click',async e=>{
   const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));render()}
 });
 $('#q').addEventListener('input',render);
+$('#tabReport').addEventListener('click',()=>showReaderTab('report'));
+$('#tabTranscript').addEventListener('click',()=>showReaderTab('transcript'));
 $('#readerFav').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{fav:!(state[currentPath]||{}).fav});syncReaderFav()});
 $('#readerDl').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{downloaded:true})});
 $('#back').addEventListener('click',()=>{if(pushed){history.back()}else{history.replaceState(null,'',location.pathname+location.search);showList()}});

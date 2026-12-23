@@ -2,7 +2,8 @@
  "generated": "2026-12-23",
  "counts": {
   "reports": 93,
-  "notes": 6
+  "notes": 6,
+  "transcripts": 47
  },
  "items": [
   {
@@ -10,693 +11,792 @@
    "type": "note",
    "path": "notes/视频报告库整合笔记.md",
    "size": 656313,
-   "date": "2026-12-16"
+   "date": "2026-12-16",
+   "transcript": null
   },
   {
    "title": "投资组合 74 分钟 · 知识点详解",
    "type": "note",
    "path": "notes/投资组合74分钟-知识点详解.md",
    "size": 63066,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "知识库知识点笔记（按领域提取版）",
    "type": "note",
    "path": "notes/知识库知识点笔记-按领域提取版.md",
    "size": 118768,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "知识库知识点（简明版）",
    "type": "note",
    "path": "notes/知识库知识点-简明版.md",
    "size": 34264,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "知识点笔记（人话版）",
    "type": "note",
    "path": "notes/知识点笔记-人话版.md",
    "size": 64943,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "知识点笔记（自总结）",
    "type": "note",
    "path": "notes/知识点笔记-自总结.md",
    "size": 44412,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "GPT 说硬件和芯片行业设计差别 — 抖音文章",
    "type": "report",
    "path": "reports/硬件和芯片行业设计差别-GPT说.md",
    "size": 13039,
-   "date": "2026-12-23"
+   "date": "2026-12-23",
+   "transcript": null
   },
   {
    "title": "Muse 可以控制手机了 — 霖",
    "type": "report",
    "path": "reports/Muse控制手机-霖.md",
    "size": 7987,
-   "date": "2026-12-23"
+   "date": "2026-12-23",
+   "transcript": "transcripts/Muse控制手机-霖.txt"
   },
   {
    "title": "《动手学大模型》Hands-On Large Language Models — 详细报告",
    "type": "report",
    "path": "reports/动手学大模型-tutukeke22.md",
    "size": 11466,
-   "date": "2026-12-23"
+   "date": "2026-12-23",
+   "transcript": null
   },
   {
    "title": "应届生找工作邪修😈8年打工老贼的野路子 — 一片泽",
    "type": "report",
    "path": "reports/应届生找工作邪修-一片泽.md",
    "size": 8718,
-   "date": "2026-12-23"
+   "date": "2026-12-23",
+   "transcript": "transcripts/应届生找工作邪修-一片泽.txt"
   },
   {
    "title": "斯坦福 CS193T《Thinking with AI》免费公开课与作业 — 锦鲤同学帖核查",
    "type": "report",
    "path": "reports/StanfordCS193T-ThinkingWithAI-锦鲤同学.md",
    "size": 28414,
-   "date": "2026-12-23"
+   "date": "2026-12-23",
+   "transcript": null
   },
   {
    "title": "马斯克谈如何利用 AI 赚到人生第一笔 100 万 — 详细报告",
    "type": "report",
    "path": "reports/马斯克AI赚第一笔100万-mingtiandaol.md",
    "size": 21921,
-   "date": "2026-12-23"
+   "date": "2026-12-23",
+   "transcript": null
   },
   {
    "title": "Anthropic「2小时课程」详细报告 — 锦鲤同学转发",
    "type": "report",
    "path": "reports/Anthropic2小时课程-锦鲤同学.md",
    "size": 12422,
-   "date": "2026-12-22"
+   "date": "2026-12-22",
+   "transcript": null
   },
   {
    "title": "很严重了，大家别轻易离职 — 曹将",
    "type": "report",
    "path": "reports/很严重了大家别轻易离职-曹将.md",
    "size": 7616,
-   "date": "2026-12-22"
+   "date": "2026-12-22",
+   "transcript": null
   },
   {
    "title": "商标驳回复审「0费用、拿证付款」——商业逻辑拆解",
    "type": "report",
    "path": "reports/商标驳回复审商业逻辑拆解-强哥.md",
    "size": 12015,
-   "date": "2026-12-21"
+   "date": "2026-12-21",
+   "transcript": "transcripts/商标驳回复审商业逻辑拆解-强哥.txt"
   },
   {
    "title": "开源的 Orca 怎么赚钱？CEO 亲口回答",
    "type": "report",
    "path": "reports/开源Orca怎么赚钱-课代表立正.md",
    "size": 3632,
-   "date": "2026-12-21"
+   "date": "2026-12-21",
+   "transcript": "transcripts/开源Orca怎么赚钱-课代表立正.txt"
   },
   {
    "title": "视频报告：假装应届生面试跨境运营之帮助 HR 完成业绩（一淼）",
    "type": "report",
    "path": "reports/假装应届生面试跨境运营-一淼.md",
    "size": 12789,
-   "date": "2026-12-21"
+   "date": "2026-12-21",
+   "transcript": "transcripts/假装应届生面试跨境运营-一淼.txt"
   },
   {
    "title": "Altare「永久免费 40G / 最多 2 台」核查报告",
    "type": "report",
    "path": "reports/Altare永久免费40G-didianyew.md",
    "size": 8889,
-   "date": "2026-12-20"
+   "date": "2026-12-20",
+   "transcript": null
   },
   {
    "title": "提高判断力的前提是不执着如何选对",
    "type": "report",
    "path": "reports/提高判断力的前提是不执着如何选对-化性起伪de火山.md",
    "size": 6911,
-   "date": "2026-12-20"
+   "date": "2026-12-20",
+   "transcript": "transcripts/提高判断力的前提是不执着如何选对-化性起伪de火山.txt"
   },
   {
    "title": "AWS Amplify 免费 Basic 档核查报告",
    "type": "report",
    "path": "reports/AWS-Amplify免费Basic档-Jonnyhlkw.md",
    "size": 8555,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "Altare 免费 VPS 核查报告",
    "type": "report",
    "path": "reports/Altare免费VPS-Jonnyhlkw.md",
    "size": 1611,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "Gemini 跑付 SOP 与避坑清单 — 营长AI @Crypto_Camp_",
    "type": "report",
    "path": "reports/Gemini跑付SOP避坑-CryptoCamp.md",
    "size": 4989,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "UNED @alumno.uned.es 邮箱申请新手指南",
    "type": "report",
    "path": "reports/UNED教育邮箱申请指南-wfg8888.md",
    "size": 10609,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "URnetwork 台湾家宽 IP 提示词帖核查报告",
    "type": "report",
    "path": "reports/URnetwork台湾家宽提示词-pwb431124.md",
    "size": 10103,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "简洁版跑付流程：7 步上手（Joensmoon）",
    "type": "report",
    "path": "reports/简洁版跑付流程7步-Joensmoon.md",
    "size": 9660,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "量序云跑付放量 — 鸟哥 @NFTCPS",
    "type": "report",
    "path": "reports/量序云跑付放量-NFTCPS.md",
    "size": 2307,
-   "date": "2026-12-19"
+   "date": "2026-12-19",
+   "transcript": null
   },
   {
    "title": "AI 数学 5 本好书",
    "type": "report",
    "path": "reports/AI数学5本好书-算法工程师Future.md",
    "size": 3493,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "AI 跑付圈行情与黑话（2026-12-18）",
    "type": "report",
    "path": "reports/AI跑付圈行情黑话-Web3YinYang.md",
    "size": 3504,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "Enzonic 免费 VPN 核查（Jonnyhlkw 帖）",
    "type": "report",
    "path": "reports/Enzonic免费VPN核查-Jonnyhlkw.md",
    "size": 6005,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "Karpathy「2 小时从零重建 AI 系统、删掉一切只保留图」——核查与详细报告",
    "type": "report",
    "path": "reports/Karpathy2小时重建AI图-Solhawk.md",
    "size": 27430,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "codex-visio-paper-figure-skill 详细剖析与讲解",
    "type": "report",
    "path": "reports/codex-visio-paper-figure-skill详细剖析.md",
    "size": 20198,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "斯坦福 CS193T 第8讲《Staying Sharp：如何用 AI 学习》— Cynthia Bailey",
    "type": "report",
    "path": "reports/斯坦福CS193T-StayingSharp-CynthiaBailey.md",
    "size": 19706,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "独立站找新客，别困在客群认知里",
    "type": "report",
    "path": "reports/独立站找新客别困在客群认知里-一点财经.md",
    "size": 4489,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "电脑豆包安装 GitHub Visio 绘图 Skill 教程 — 维维汤圆",
    "type": "report",
    "path": "reports/电脑豆包安装GitHub教程-维维汤圆.md",
    "size": 5751,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": "transcripts/电脑豆包安装GitHub教程-维维汤圆.txt"
   },
   {
    "title": "第一次见有人把竞品分析讲的这么清楚（亚马逊床单套装案例）",
    "type": "report",
    "path": "reports/竞品分析讲清楚-Yuuta.md",
    "size": 13737,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "芬兰两所公立大学 0 欧元公开课与学生账号",
    "type": "report",
    "path": "reports/芬兰大学0欧公开课教育邮箱-bencongyyds.md",
    "size": 2541,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "视频报告：Andrew Ng《Agentic AI》智能体课程（X 转发拼接版）",
    "type": "report",
    "path": "reports/AndrewNg-AI智能体课程-Chlowcr9.md",
    "size": 24890,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "视频报告：马斯克「人生规划两分钟」帖文与实际视频不符——实际讲的是算力每瓦价值",
    "type": "report",
    "path": "reports/马斯克人生规划两分钟-AYi.md",
    "size": 10811,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": "transcripts/马斯克人生规划两分钟-AYi.txt"
   },
   {
    "title": "谷歌学生认证 16 元成本与信息差",
    "type": "report",
    "path": "reports/谷歌学生认证16元成本-aigljrzj.md",
    "size": 1974,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": null
   },
   {
    "title": "面试一定要学会反问",
    "type": "report",
    "path": "reports/面试一定要学会反问-一淼.md",
    "size": 4848,
-   "date": "2026-12-18"
+   "date": "2026-12-18",
+   "transcript": "transcripts/面试一定要学会反问-一淼.txt"
   },
   {
    "title": "12 条 Agent 实战技巧（poteto 直播提炼）",
    "type": "report",
    "path": "reports/12条Agent实战技巧-meow.md",
    "size": 2819,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "3个网站月入13万美元？——实际是 meme 币交易三件套（Axiom / FOMO / J7 Tracker）",
    "type": "report",
    "path": "reports/3个网站月入13万美元-zrebroia.md",
    "size": 15541,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/3个网站月入13万美元-zrebroia.txt"
   },
   {
    "title": "7天赚1000美元提示词（夏木GROW @Tanghulu188）",
    "type": "report",
    "path": "reports/7天赚1000美元提示词-Tanghulu188.md",
    "size": 3757,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "86 节免费算法课 Algo Lab",
    "type": "report",
    "path": "reports/86节免费算法课AlgoLab-CopyRebeldia.md",
    "size": 2365,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "A9游资大胡子交易模型：仓位管理与交易系统",
    "type": "report",
    "path": "reports/A9游资大胡子交易模型仓位管理-cj3214567667.md",
    "size": 11878,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/A9游资大胡子交易模型仓位管理-cj3214567667.txt"
   },
   {
    "title": "AI Engineering from Scratch：503 课声明核查",
    "type": "report",
    "path": "reports/AI工程从零503课-rohitg00.md",
    "size": 2155,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "AI时代如何培养孩子——杨波教授人大附中家长讲座",
    "type": "report",
    "path": "reports/AI时代如何培养孩子-杨波教授.md",
    "size": 39905,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/AI时代如何培养孩子-杨波教授.txt"
   },
   {
    "title": "Anthropic 工程师讲循环、记忆与 Dreaming（Hux 转发）",
    "type": "report",
    "path": "reports/Anthropic循环与记忆dreaming-huxlab.md",
    "size": 9744,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "SpaceX 工程师「20 个 Agent 团队」AI 课 — 详细报告",
    "type": "report",
    "path": "reports/SpaceX工程师20个Agent团队AI课-huxlab.md",
    "size": 37326,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/SpaceX工程师20个Agent团队AI课-huxlab.txt"
   },
   {
    "title": "《系统思考》会改变你看工作里几乎每个问题的方式 — Vineer 7页笔记（Mai Yang 中文译文卡）",
    "type": "report",
    "path": "reports/系统思考7页笔记-MaiYangAI.md",
    "size": 5357,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "从 RPA 到 Skydive：四者关系与演进路线",
    "type": "report",
    "path": "reports/RPA到Skydive演进-jasonbuildai.md",
    "size": 9695,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "入职要讲故事，越精彩越加薪——面试核心技巧",
    "type": "report",
    "path": "reports/入职要讲故事越精彩越加薪面试核心技巧-化性起伪de火山.md",
    "size": 7145,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/入职要讲故事越精彩越加薪面试核心技巧-化性起伪de火山.txt"
   },
   {
    "title": "关于 AI、财富、阶层，以及我们这一代人改变命运的机会",
    "type": "report",
    "path": "reports/AI财富阶层认知遗产-Gelen.md",
    "size": 4034,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "吉姆·罗恩 1981 年演讲：财富的底层逻辑（5 分钟节选）",
    "type": "report",
    "path": "reports/JimRohn1981财富底层逻辑-ZeYanHG.md",
    "size": 5396,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/JimRohn1981财富底层逻辑-ZeYanHG.txt"
   },
   {
    "title": "大厂高管的职场真相：没有一份工作，值得继续",
    "type": "report",
    "path": "reports/大厂高管的职场真相没有一份工作值得继续-你好小Niii.md",
    "size": 7654,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/大厂高管的职场真相没有一份工作值得继续-你好小Niii.txt"
   },
   {
    "title": "天呐！大佬爆料的快速掌握英语的方法",
    "type": "report",
    "path": "reports/快速掌握英语方法-Victor哥很谱.md",
    "size": 14062,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "好震撼的自我复盘方法（AI 底层复盘）",
    "type": "report",
    "path": "reports/自我复盘方法-木原君.md",
    "size": 2576,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "如何用 AI 10 倍速学会任何技能",
    "type": "report",
    "path": "reports/AI导师10倍速学技能-CopperForgeAI.md",
    "size": 15085,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "如何用第一性原理解决任何问题",
    "type": "report",
    "path": "reports/第一性原理解决任何问题-Tz.md",
    "size": 16328,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "斯坦福 LLM 讲座：如何构建大语言模型（Yann Dubois）",
    "type": "report",
    "path": "reports/斯坦福AI课程2小时-Solhawk.md",
    "size": 12275,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": null
   },
   {
    "title": "西蒙学习法：每周40小时，半年几乎能跨界驾驭任何学问",
    "type": "report",
    "path": "reports/西蒙学习法-yinhongyanma.md",
    "size": 5875,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/西蒙学习法-yinhongyanma.txt"
   },
   {
    "title": "视频报告：亲信的价值之一做好向上管理",
    "type": "report",
    "path": "reports/亲信的价值向上管理-化性起伪de火山.md",
    "size": 3342,
-   "date": "2026-12-17"
+   "date": "2026-12-17",
+   "transcript": "transcripts/亲信的价值向上管理-化性起伪de火山.txt"
   },
   {
    "title": "一个人的气场是怎样慢慢变强的",
    "type": "report",
    "path": "reports/气场怎样慢慢变强-遇见大元.md",
    "size": 12175,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": "transcripts/气场怎样慢慢变强-遇见大元.txt"
   },
   {
    "title": "五门免费金融课：耶鲁 / MIT / 纽大（繁星姐姐 X 帖整理）",
    "type": "report",
    "path": "reports/五门免费金融课耶鲁MIT纽大-繁星姐姐.md",
    "size": 10708,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": null
   },
   {
    "title": "刘嘉《心理学基础30讲》完整笔记（扩写版）",
    "type": "report",
    "path": "reports/刘嘉心理学基础30讲笔记.md",
    "size": 67864,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": null
   },
   {
    "title": "希望和绝境，带来这两种力量",
    "type": "report",
    "path": "reports/希望和绝境两种力量-遇见大元.md",
    "size": 7985,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": "transcripts/希望和绝境两种力量-遇见大元.txt"
   },
   {
    "title": "强者思维：厦大教授5分钟讲透",
    "type": "report",
    "path": "reports/强者思维厦大教授-Hello木木木.md",
    "size": 7325,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": "transcripts/强者思维厦大教授-Hello木木木.txt"
   },
   {
    "title": "投资组合管理：从现代投资组合理论到风险平价",
    "type": "report",
    "path": "reports/投资复利课程-锦鲤同学推荐.md",
    "size": 28065,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": "transcripts/投资复利课程-锦鲤同学推荐.txt"
   },
   {
    "title": "清华心理课：如果你觉得扛不住了，一定要来听听这个故事",
    "type": "report",
    "path": "reports/扛不住了听这个故事-清华学长阿泽.md",
    "size": 13162,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": "transcripts/扛不住了听这个故事-清华学长阿泽.txt"
   },
   {
    "title": "系统思维赢人生：用系统而不是意志力改变结果",
    "type": "report",
    "path": "reports/系统思维赢人生-BookNote.md",
    "size": 17323,
-   "date": "2026-12-14"
+   "date": "2026-12-14",
+   "transcript": null
   },
   {
    "title": "00后裸辞做AI博主，一年34万粉，他是怎么做到的",
    "type": "report",
    "path": "reports/00后裸辞做AI博主一年34万粉-生姜AI实战.md",
    "size": 12391,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/00后裸辞做AI博主一年34万粉-生姜AI实战.txt"
   },
   {
    "title": "5部封神级财经纪录片｜作手老唐",
    "type": "report",
    "path": "reports/5部封神级财经纪录片-作手老唐.md",
    "size": 10351,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/5部封神级财经纪录片-作手老唐.txt"
   },
   {
    "title": "AI全自动画PCB教程+花费全公开",
    "type": "report",
    "path": "reports/AI全自动画PCB花费公开-杉识.md",
    "size": 6835,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/AI全自动画PCB花费公开-杉识.txt"
   },
   {
    "title": "Amanda Askell 访谈：Claude 宪法（Scaling Laws / Lawfare）",
    "type": "report",
    "path": "reports/AmandaAskell访谈-Claude宪法-ScalingLaws.md",
    "size": 30328,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": null
   },
   {
    "title": "Amanda Askell 访谈：Claude 的性格、宪法与意识——以及那套「寓言提示词」",
    "type": "report",
    "path": "reports/AmandaAskell访谈-Claude性格与意识-Newcomer.md",
    "size": 37063,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": null
   },
   {
    "title": "不到2MB，我们给AI重做Blender",
    "type": "report",
    "path": "reports/不到2MB给AI重做Blender-AI指挥官Felix.md",
    "size": 7920,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/不到2MB给AI重做Blender-AI指挥官Felix.txt"
   },
   {
    "title": "从零搭建量化策略：数据预处理报告",
    "type": "report",
    "path": "reports/量化策略数据预处理-量化舵.md",
    "size": 11490,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/量化策略数据预处理-量化舵.txt"
   },
   {
    "title": "保姆级配置教程：AI Agent 接入嘉立创 EDA 的 CLI",
    "type": "report",
    "path": "reports/AIagent接入嘉立创EDA教程-电路之外.md",
    "size": 9441,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/AIagent接入嘉立创EDA教程-电路之外.txt"
   },
   {
    "title": "全球怎么同时陷入国债危机了？",
    "type": "report",
    "path": "reports/全球国债危机-小Lin说.md",
    "size": 15365,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/全球国债危机-小Lin说.txt"
   },
   {
    "title": "卡兹克：用AI三年，这件事AI的辅助是零——完整笔记",
    "type": "report",
    "path": "reports/卡兹克访谈用AI三年-陈辰与天真一代.md",
    "size": 15284,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/卡兹克访谈用AI三年-陈辰与天真一代.txt"
   },
   {
    "title": "姚顺宇访谈：请允许我小疯一下——在 Anthropic 和 Gemini 训模型、技术预测、英雄主义已过去",
    "type": "report",
    "path": "reports/姚顺宇访谈-Anthropic与DeepMind-张小珺.md",
    "size": 52698,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": null
   },
   {
    "title": "小智学长《AI画电路板PCB教程》详细报告",
    "type": "report",
    "path": "reports/AI画电路板PCB教程-小智学长.md",
    "size": 18150,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/AI画电路板PCB教程-小智学长.txt"
   },
   {
    "title": "想让AI自己迭代 先把验证做好——晓辉博士",
    "type": "report",
    "path": "reports/想让AI自己迭代先把验证做好-晓辉博士.md",
    "size": 16253,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/想让AI自己迭代先把验证做好-晓辉博士.txt"
   },
   {
    "title": "清华心理课：刘嘉讲透如何反抗 PUA",
    "type": "report",
    "path": "reports/清华心理课反抗PUA刘嘉-温柔狱司.md",
    "size": 12469,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/清华心理课反抗PUA刘嘉-温柔狱司.txt"
   },
   {
    "title": "硬件工程师系统电源课-4-1-Boost 电路：学习要点和细节",
    "type": "report",
    "path": "reports/系统电源课boost电路-5哥硬件.md",
    "size": 13296,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/系统电源课boost电路-5哥硬件.txt"
   },
   {
    "title": "能教 Claude 学「好」吗？——Anthropic 哲学家 Amanda Askell 谈 Claude 新宪法（Hard Fork 访谈）",
    "type": "report",
    "path": "reports/AmandaAskell访谈-HardFork.md",
    "size": 39954,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": null
   },
   {
    "title": "视频报告：AI 大模型 ESP32 键盘鼠标物理操作电脑（御寒的王牌飞行员）",
    "type": "report",
    "path": "reports/AI大模型ESP32键鼠物理操作电脑-御寒的王牌飞行员.md",
    "size": 4012,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/AI大模型ESP32键鼠物理操作电脑-御寒的王牌飞行员.txt"
   },
   {
    "title": "视频报告：GPT 自动画 PCB 嘉立创（秋刀鱼是什么鱼）",
    "type": "report",
    "path": "reports/GPT自动画PCB嘉立创-秋刀鱼是什么鱼.md",
    "size": 7693,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/GPT自动画PCB嘉立创-秋刀鱼是什么鱼.txt"
   },
   {
    "title": "视频报告：Mac/Win 安全清理 AI 垃圾——开源 Cleanzo + 4 条红线（横侓）",
    "type": "report",
    "path": "reports/MacWin清理AI垃圾-Cleanzo-横侓.md",
    "size": 10164,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/MacWin清理AI垃圾-Cleanzo-横侓.txt"
   },
   {
    "title": "视频报告：烧了 19 亿 Token，总结还是免费的香（统帅帅）",
    "type": "report",
    "path": "reports/烧了19亿Token还是免费香-统帅帅.md",
    "size": 4986,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/烧了19亿Token还是免费香-统帅帅.txt"
   },
   {
    "title": "视频报告：采访一位在上海律所工作的赞比亚女士（追暑假的阿星）",
    "type": "report",
    "path": "reports/采访赞比亚律所女士-追暑假的阿星.md",
    "size": 10508,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/采访赞比亚律所女士-追暑假的阿星.txt"
   },
   {
    "title": "跟着上完30课，直接可以金融圈封神（黑马WAI-labs 量化）",
    "type": "report",
    "path": "reports/黑马30课金融量化-WAI-labs.md",
    "size": 9724,
-   "date": "2026-12-13"
+   "date": "2026-12-13",
+   "transcript": "transcripts/黑马30课金融量化-WAI-labs.txt"
   },
   {
    "title": "95分钟！对话至简动力CEO贾鹏：具身智能的淘汰赛",
    "type": "report",
    "path": "reports/对话至简动力CEO贾鹏-具身智能淘汰赛-韩成龙Jackie.md",
    "size": 51629,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": "transcripts/对话至简动力CEO贾鹏-具身智能淘汰赛-韩成龙Jackie.txt"
   },
   {
    "title": "视频报告：Jacob Coxon 访谈——为何离开 Anthropic（PBD Podcast）",
    "type": "report",
    "path": "reports/JacobCoxon访谈-为何离开Anthropic-PBD.md",
    "size": 43348,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": null
   },
   {
    "title": "视频报告：《互联网人类还是AI人类？》",
    "type": "report",
    "path": "reports/互联网人类还是AI人类-鲁大魔.md",
    "size": 4074,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": "transcripts/互联网人类还是AI人类-鲁大魔.txt"
   },
   {
    "title": "视频报告：《剑桥开完数学会，AGI 奇点让我头皮发麻》",
    "type": "report",
    "path": "reports/剑桥数学会-AGI奇点-Alan.md",
    "size": 8131,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": "transcripts/剑桥数学会-AGI奇点-Alan.txt"
   },
   {
    "title": "视频报告：《基于 DeepSeek AI 辅助逆向，完整实际案例——QQ 音乐》",
    "type": "report",
    "path": "reports/DeepSeek辅助逆向-QQ音乐案例.md",
    "size": 12523,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": "transcripts/DeepSeek辅助逆向-QQ音乐案例.txt"
   },
   {
    "title": "视频报告：《探访一家用AI做出海卖货的公司，惊到了》",
    "type": "report",
    "path": "reports/AI做出海卖货公司-亚超AI超级玩家.md",
    "size": 5079,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": "transcripts/AI做出海卖货公司-亚超AI超级玩家.txt"
   },
   {
    "title": "视频报告：《粉丝暴涨5万，AI剪一期视频到底多少钱？》",
    "type": "report",
    "path": "reports/AI剪视频多少钱-FredTalk.md",
    "size": 6879,
-   "date": "2026-12-12"
+   "date": "2026-12-12",
+   "transcript": "transcripts/AI剪视频多少钱-FredTalk.txt"
   }
  ]
 }
