@@ -2,10 +2,26 @@
  "generated": "2026-12-23",
  "counts": {
   "reports": 93,
-  "notes": 6,
+  "notes": 8,
   "transcripts": 47
  },
  "items": [
+  {
+   "title": "马斯克 AI 赚第一笔 100 万 · 知识点",
+   "type": "note",
+   "path": "notes/马斯克AI赚第一笔100万-mingtiandaol·知识点.md",
+   "size": 4316,
+   "date": "2026-12-23",
+   "transcript": null
+  },
+  {
+   "title": "应届生找工作邪修 · 知识点",
+   "type": "note",
+   "path": "notes/应届生找工作邪修-一片泽·知识点.md",
+   "size": 2223,
+   "date": "2026-12-23",
+   "transcript": null
+  },
   {
    "title": "视频报告库整合笔记",
    "type": "note",
