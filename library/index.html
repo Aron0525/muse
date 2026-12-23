@@ -42,6 +42,7 @@ main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
 <button data-f="all" class="on">全部</button>
 <button data-f="note">整理笔记</button>
 <button data-f="report">报告</button>
+<button data-f="fav">收藏</button>
 <button data-f="todo">待办</button>
 <button data-f="unread">未读</button>
 </div>
@@ -50,13 +51,14 @@ main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
 <div id="list"></div>
 <div id="readerWrap" style="display:none">
 <button class="back" id="back">← 返回列表</button>
+<button class="back" id="readerFav">收藏</button>
 <div id="reader"></div>
 </div>
 </main>
 <script>
 const LS='library-state-v1';
 let state={};try{state=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
-let items=[],filter='all';
+let items=[],filter='all',currentPath=null;
 const $=s=>document.querySelector(s);
 function save(){localStorage.setItem(LS,JSON.stringify(state))}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -103,6 +105,7 @@ function render(){
     const st=state[it.path]||{};
     if(filter==='note'&&it.type!=='note')return false;
     if(filter==='report'&&it.type!=='report')return false;
+    if(filter==='fav'&&!st.fav)return false;
     if(filter==='todo'&&!st.todo)return false;
     if(filter==='unread'&&st.read)return false;
     if(q&&!it.title.toLowerCase().includes(q)&&!it.path.toLowerCase().includes(q))return false;
@@ -115,17 +118,25 @@ function render(){
       +'<div class="t" data-open="'+esc(it.path)+'">'+esc(it.title)+'</div>'
       +'<div class="meta"><span class="tag">'+(it.type==='note'?'整理笔记':'报告')+'</span>'
       +'<span>'+esc(it.date||'')+'</span><span>'+fmtSize(it.size)+'</span>'
-      +(st.read?'<span>已读</span>':'')+(st.todo?'<span>待办</span>':'')
+      +(st.fav?'<span>收藏</span>':'')+(st.read?'<span>已读</span>':'')+(st.todo?'<span>待办</span>':'')
       +'<span class="acts">'
+      +'<button data-fav="'+esc(it.path)+'" class="'+(st.fav?'on':'')+'">收藏</button>'
       +'<button data-todo="'+esc(it.path)+'" class="'+(st.todo?'on':'')+'">待办</button>'
       +'<button data-read="'+esc(it.path)+'" class="'+(st.read?'on':'')+'">已读</button>'
       +'<a href="'+url+'" download>下载 MD</a>'
       +'</span></div></div>';
   }).join('')||'<p style="color:var(--muted)">没有符合的条目。</p>';
   const readN=items.filter(it=>(state[it.path]||{}).read).length;
-  $('#stat').textContent='共 '+items.length+' 份（报告 '+items.filter(i=>i.type==='report').length+' · 整理笔记 '+items.filter(i=>i.type==='note').length+'）· 已读 '+readN+' · 显示 '+shown.length;
+  const favN=items.filter(it=>(state[it.path]||{}).fav).length;
+  $('#stat').textContent='共 '+items.length+' 份（报告 '+items.filter(i=>i.type==='report').length+' · 整理笔记 '+items.filter(i=>i.type==='note').length+'）· 收藏 '+favN+' · 已读 '+readN+' · 显示 '+shown.length;
+}
+function syncReaderFav(){
+  const on=!!(currentPath&&(state[currentPath]||{}).fav);
+  $('#readerFav').classList.toggle('on',on);
+  $('#readerFav').textContent=on?'已收藏':'收藏';
 }
 async function openItem(path){
+  currentPath=path;syncReaderFav();
   const url=path.split('/').map(encodeURIComponent).join('/');
   $('#reader').innerHTML='<p>加载中…</p>';
   $('#list').style.display='none';$('#readerWrap').style.display='block';window.scrollTo(0,0);
@@ -137,11 +148,13 @@ async function openItem(path){
 }
 document.addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
+  const fv=e.target.closest('[data-fav]');if(fv){const p=fv.dataset.fav;state[p]={...(state[p]||{}),fav:!(state[p]||{}).fav};save();render();return}
   const t=e.target.closest('[data-todo]');if(t){const p=t.dataset.todo;state[p]={...(state[p]||{}),todo:!(state[p]||{}).todo};save();render();return}
   const r=e.target.closest('[data-read]');if(r){const p=r.dataset.read;state[p]={...(state[p]||{}),read:!(state[p]||{}).read};save();render();return}
   const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));render()}
 });
 $('#q').addEventListener('input',render);
+$('#readerFav').addEventListener('click',()=>{if(!currentPath)return;state[currentPath]={...(state[currentPath]||{}),fav:!(state[currentPath]||{}).fav};save();syncReaderFav()});
 $('#back').addEventListener('click',()=>{$('#readerWrap').style.display='none';$('#list').style.display='block';render()});
 fetch('manifest.json').then(r=>r.json()).then(m=>{items=m.items||[];render()})
   .catch(e=>{$('#stat').textContent='清单加载失败：'+e.message});
