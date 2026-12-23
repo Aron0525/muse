@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T14:58:59.714Z",
+ "updated": "2026-12-23T14:59:09.435Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -36,6 +36,10 @@
   },
   "reports/Anthropic2小时课程-锦鲤同学.md": {
    "read": true
+  },
+  "notes/马斯克AI赚第一笔100万-mingtiandaol·知识点.md": {
+   "read": true,
+   "ts": 1798037946370
   }
  },
  "genNotes": {}
