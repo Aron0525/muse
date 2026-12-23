@@ -1,11 +1,19 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "counts": {
-  "reports": 93,
+  "reports": 94,
   "notes": 8,
-  "transcripts": 47
+  "transcripts": 48
  },
  "items": [
+  {
+   "title": "理工科专业如何拿到年薪20w-冤种小徐",
+   "type": "report",
+   "path": "reports/理工科专业如何拿到年薪20w-冤种小徐.md",
+   "size": 10767,
+   "date": "2026-12-24",
+   "transcript": "transcripts/理工科专业如何拿到年薪20w-冤种小徐.txt"
+  },
   {
    "title": "马斯克 AI 赚第一笔 100 万 · 知识点",
    "type": "note",
