@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T14:59:34.888Z",
+ "updated": "2026-12-23T14:59:44.334Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -42,6 +42,10 @@
   "notes/马斯克AI赚第一笔100万-mingtiandaol·知识点.md": {
    "read": true,
    "ts": 1798037967580
+  },
+  "reports/URnetwork台湾家宽提示词-pwb431124.md": {
+   "read": true,
+   "ts": 1798037981069
   }
  },
  "genNotes": {}
