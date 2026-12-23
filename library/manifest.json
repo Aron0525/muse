@@ -1,11 +1,27 @@
 {
  "generated": "2026-12-24",
  "counts": {
-  "reports": 94,
+  "reports": 96,
   "notes": 8,
   "transcripts": 48
  },
  "items": [
+  {
+   "title": "Claude赚51万美元8种方式-夏木",
+   "type": "report",
+   "path": "reports/Claude赚51万美元8种方式-夏木.md",
+   "size": 9739,
+   "date": "2026-12-24",
+   "transcript": null
+  },
+  {
+   "title": "GrokBot四页提示词自动交易-星芒观链",
+   "type": "report",
+   "path": "reports/GrokBot四页提示词自动交易-星芒观链.md",
+   "size": 8258,
+   "date": "2026-12-24",
+   "transcript": null
+  },
   {
    "title": "理工科专业如何拿到年薪20w-冤种小徐",
    "type": "report",
