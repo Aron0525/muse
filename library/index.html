@@ -22,7 +22,7 @@ main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
 .read{opacity:.55}.acts{margin-left:auto;display:flex;gap:6px}
 .acts button,.acts a{padding:4px 10px;font-size:12.5px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
 .acts button.on{background:var(--accent);color:#fff}
-#reader{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 30px;line-height:1.75;font-size:15.5px;word-break:break-word}
+#reader{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 30px;line-height:1.75;font-size:15.5px;word-break:break-word}
 #reader h1{font-size:21px}#reader h2{font-size:18px;margin-top:1.4em}#reader h3{font-size:16px}
 #reader code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.9em}
 #reader pre{background:var(--chip);padding:12px;border-radius:10px;overflow:auto}
@@ -45,6 +45,7 @@ main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
 <button data-f="fav">收藏</button>
 <button data-f="todo">待办</button>
 <button data-f="unread">未读</button>
+<button data-f="deleted">已删除</button>
 </div>
 </header>
 <main>
@@ -103,6 +104,8 @@ function render(){
   const q=$('#q').value.trim().toLowerCase();
   const shown=items.filter(it=>{
     const st=state[it.path]||{};
+    if(filter==='deleted'){if(!st.deleted)return false}
+    else if(st.deleted)return false;
     if(filter==='note'&&it.type!=='note')return false;
     if(filter==='report'&&it.type!=='report')return false;
     if(filter==='fav'&&!st.fav)return false;
@@ -114,7 +117,7 @@ function render(){
   $('#list').innerHTML=shown.map(it=>{
     const st=state[it.path]||{};
     const url=it.path.split('/').map(encodeURIComponent).join('/');
-    return '<div class="item'+(st.read?' read':'')+'">'
+    return '<div class="item'+(st.read?' read':'')+'" data-open="'+esc(it.path)+'">'
       +'<div class="t" data-open="'+esc(it.path)+'">'+esc(it.title)+'</div>'
       +'<div class="meta"><span class="tag">'+(it.type==='note'?'整理笔记':'报告')+'</span>'
       +'<span>'+esc(it.date||'')+'</span><span>'+fmtSize(it.size)+'</span>'
@@ -123,6 +126,7 @@ function render(){
       +'<button data-fav="'+esc(it.path)+'" class="'+(st.fav?'on':'')+'">收藏</button>'
       +'<button data-todo="'+esc(it.path)+'" class="'+(st.todo?'on':'')+'">待办</button>'
       +'<button data-read="'+esc(it.path)+'" class="'+(st.read?'on':'')+'">已读</button>'
+      +'<button data-del="'+esc(it.path)+'">'+(st.deleted?'恢复':'删除')+'</button>'
       +'<a href="'+url+'" download>下载 MD</a>'
       +'</span></div></div>';
   }).join('')||'<p style="color:var(--muted)">没有符合的条目。</p>';
@@ -147,10 +151,12 @@ async function openItem(path){
   }catch(e){$('#reader').innerHTML='<p>读取失败（'+esc(String(e.message||e))+'），可点下载按钮直接下 MD。</p>'}
 }
 document.addEventListener('click',e=>{
-  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
   const fv=e.target.closest('[data-fav]');if(fv){const p=fv.dataset.fav;state[p]={...(state[p]||{}),fav:!(state[p]||{}).fav};save();render();return}
   const t=e.target.closest('[data-todo]');if(t){const p=t.dataset.todo;state[p]={...(state[p]||{}),todo:!(state[p]||{}).todo};save();render();return}
   const r=e.target.closest('[data-read]');if(r){const p=r.dataset.read;state[p]={...(state[p]||{}),read:!(state[p]||{}).read};save();render();return}
+  const d=e.target.closest('[data-del]');if(d){const p=d.dataset.del;const del=!(state[p]||{}).deleted;if(del&&!confirm('删除这篇？只是从你的列表隐藏，仓库文件还在，可在「已删除」里恢复。'))return;state[p]={...(state[p]||{}),deleted:del};save();render();return}
+  if(e.target.closest('a'))return;
+  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
   const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));render()}
 });
 $('#q').addEventListener('input',render);
