@@ -1,1 +1,42 @@
-{"genNotes":{},"items":{},"updated":null,"version":1}
+{
+ "version": 1,
+ "updated": "2026-12-23T14:16:28.304Z",
+ "items": {
+  "notes/视频报告库整合笔记.md": {
+   "read": true,
+   "todo": true
+  },
+  "notes/投资组合74分钟-知识点详解.md": {
+   "read": true,
+   "todo": true
+  },
+  "notes/知识点笔记-自总结.md": {
+   "read": true,
+   "todo": true
+  },
+  "notes/知识库知识点笔记-按领域提取版.md": {
+   "read": true
+  },
+  "notes/知识库知识点-简明版.md": {
+   "todo": true
+  },
+  "notes/知识点笔记-人话版.md": {
+   "todo": true
+  },
+  "reports/Muse控制手机-霖.md": {
+   "read": true
+  },
+  "reports/应届生找工作邪修-一片泽.md": {
+   "read": true,
+   "fav": true
+  },
+  "reports/马斯克AI赚第一笔100万-mingtiandaol.md": {
+   "read": true,
+   "fav": true
+  },
+  "reports/Anthropic2小时课程-锦鲤同学.md": {
+   "read": true
+  }
+ },
+ "genNotes": {}
+}
