@@ -517,33 +517,54 @@ function b64decodeUtf8(b64){
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return new TextDecoder().decode(bytes);
 }
+function ghHeaders(token){
+  return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
+    'X-GitHub-Api-Version':'2022-11-28'};
+}
+async function ghError(r,what){
+  let msg='';
+  try{const j=await r.json();msg=j&&j.message?j.message:''}catch(e){}
+  return new Error(what+'失败 '+r.status+(msg?'（'+msg+'）':''));
+}
 async function ghGetState(token){
-  const r=await fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_STATE_PATH+'?ref=main',
-    {headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}});
+  // cache-bust + no-store: a cached GET returns the old blob sha after our own
+  // previous PUT, and writing with that stale sha is exactly what 409s.
+  const r=await fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_STATE_PATH+
+    '?ref=main&t='+Date.now(),{cache:'no-store',headers:ghHeaders(token)});
   if(r.status===404)return {sha:null,data:null};
-  if(!r.ok)throw new Error('GitHub 读取失败 '+r.status);
+  if(!r.ok)throw await ghError(r,'GitHub 读取');
   const j=await r.json();
   return {sha:j.sha,data:JSON.parse(b64decodeUtf8(j.content))};
 }
+const sleep=ms=>new Promise(res=>setTimeout(res,ms));
 async function syncNow(manual){
   const token=ghToken();
   if(!token){setSyncStatus('未设置 Token（仅本地）');if(manual)toast('先粘贴并保存 GitHub Token');return}
   if(syncing){syncDirty=true;return}
   syncing=true;setSyncStatus('同步中…');
   try{
-    for(let attempt=0;attempt<2;attempt++){
+    let lastErr=null;
+    for(let attempt=0;attempt<4;attempt++){
+      if(attempt>0){
+        setSyncStatus('版本冲突，重新拉取合并再同步（第'+(attempt+1)+'次）…');
+        await sleep(800*Math.pow(2,attempt-1)+Math.random()*400);
+      }
       const remote=await ghGetState(token);
       mergeState(remote.data);
       const body={message:'同步图书馆状态（收藏/已读/待办/删除/整理）',
         content:b64encodeUtf8(JSON.stringify(buildStatePayload(),null,1)),branch:'main'};
       if(remote.sha)body.sha=remote.sha;
       const r=await fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_STATE_PATH,
-        {method:'PUT',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
+        {method:'PUT',cache:'no-store',
+         headers:{...ghHeaders(token),'Content-Type':'application/json'},
          body:JSON.stringify(body)});
-      if(r.ok){setSyncStatus('已同步 '+new Date().toLocaleTimeString());render();break}
-      if((r.status===409||r.status===422)&&attempt===0)continue;
-      throw new Error('GitHub 写入失败 '+r.status);
+      if(r.ok){setSyncStatus('已同步 '+new Date().toLocaleTimeString());render();lastErr=null;break}
+      lastErr=await ghError(r,'GitHub 写入');
+      // 409/422 = sha moved under us (own previous sync, another device, or a
+      // concurrent push). Refetch latest state+sha, merge by ts, retry.
+      if(r.status!==409&&r.status!==422)throw lastErr;
     }
+    if(lastErr)throw new Error(lastErr.message+'，已自动重试3次仍冲突，稍后再点立即同步');
   }catch(e){
     setSyncStatus('失败：'+(e.message||e));
     if(manual)toast('同步失败：'+(e.message||e));
