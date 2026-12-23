@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-23",
  "counts": {
-  "reports": 92,
+  "reports": 93,
   "notes": 6
  },
  "items": [
@@ -46,6 +46,13 @@
    "path": "notes/知识点笔记-自总结.md",
    "size": 44412,
    "date": "2026-12-17"
+  },
+  {
+   "title": "GPT 说硬件和芯片行业设计差别 — 抖音文章",
+   "type": "report",
+   "path": "reports/硬件和芯片行业设计差别-GPT说.md",
+   "size": 13039,
+   "date": "2026-12-23"
   },
   {
    "title": "Muse 可以控制手机了 — 霖",
