@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23T14:59:31.180Z",
+ "updated": "2026-12-23T14:59:34.888Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -21,7 +21,9 @@
    "todo": true
   },
   "notes/知识点笔记-人话版.md": {
-   "todo": true
+   "todo": true,
+   "read": true,
+   "ts": 1798037971454
   },
   "reports/Muse控制手机-霖.md": {
    "read": true
