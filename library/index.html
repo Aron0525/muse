@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频报告库 · 双向同步版</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1a1a1a;--muted:#777;--line:#e5e2dc;--accent:#b3541e;--chip:#f0ece4}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--card:#22221f;--text:#ece9e2;--muted:#9a968c;--line:#38362f;--accent:#e08a4c;--chip:#2e2c26}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}
+button{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:13.5px;cursor:pointer}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.item .t{font-size:15.5px;font-weight:600;line-height:1.45;cursor:pointer}
+.meta{color:var(--muted);font-size:12px;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:var(--chip);border-radius:6px;padding:1px 7px}
+.read{opacity:.55}.acts{margin-left:auto;display:flex;gap:6px}
+.acts button,.acts a{padding:4px 10px;font-size:12.5px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);text-decoration:none;cursor:pointer}
+.acts button.on{background:var(--accent);color:#fff}
+#reader{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 30px;line-height:1.75;font-size:15.5px;word-break:break-word}
+#reader h1{font-size:21px}#reader h2{font-size:18px;margin-top:1.4em}#reader h3{font-size:16px}
+#reader code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.9em}
+#reader pre{background:var(--chip);padding:12px;border-radius:10px;overflow:auto}
+#reader table{border-collapse:collapse;display:block;overflow:auto}
+#reader td,#reader th{border:1px solid var(--line);padding:5px 9px;font-size:13.5px}
+#reader blockquote{border-left:3px solid var(--accent);margin:1em 0;padding:.2em 1em;color:var(--muted)}
+#reader a{color:var(--accent)}#reader img{max-width:100%}
+.back{margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>视频报告库 · 双向同步版</h1>
+<div class="sub" id="stat">加载中…</div>
+<div class="row">
+<input type="search" id="q" placeholder="搜索标题…">
+<button data-f="all" class="on">全部</button>
+<button data-f="note">整理笔记</button>
+<button data-f="report">报告</button>
+<button data-f="todo">待办</button>
+<button data-f="unread">未读</button>
+</div>
+</header>
+<main>
+<div id="list"></div>
+<div id="readerWrap" style="display:none">
+<button class="back" id="back">← 返回列表</button>
+<div id="reader"></div>
+</div>
+</main>
+<script>
+const LS='library-state-v1';
+let state={};try{state=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+let items=[],filter='all';
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem(LS,JSON.stringify(state))}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inline(s){
+  s=esc(s);
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>');
+  s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,'<img alt="$1" src="$2">');
+  s=s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s=s.replace(/(https?:\/\/[^\s<）)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function md(src){
+  const lines=src.split(/\r?\n/);let html='',i=0,inCode=false,code='',list=null;
+  const closeList=()=>{if(list){html+='</'+list+'>';list=null}};
+  while(i<lines.length){
+    let l=lines[i];
+    if(l.trim().startsWith('```')){if(inCode){html+='<pre>'+esc(code)+'</pre>';code='';inCode=false}else{closeList();inCode=true}i++;continue}
+    if(inCode){code+=l+'\n';i++;continue}
+    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<lines.length&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      closeList();const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      html+='<table><tr>'+cells(l).map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr>';i+=2;
+      while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){html+='<tr>'+cells(lines[i]).map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';i++}
+      html+='</table>';continue;
+    }
+    let m;
+    if(m=l.match(/^(#{1,6})\s+(.*)/)){closeList();html+='<h'+m[1].length+'>'+inline(m[2])+'</h'+m[1].length+'>'}
+    else if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){closeList();html+='<hr>'}
+    else if(m=l.match(/^\s*>\s?(.*)/)){closeList();html+='<blockquote>'+inline(m[1])+'</blockquote>'}
+    else if(m=l.match(/^\s*[-*+]\s+(.*)/)){if(list!=='ul'){closeList();html+='<ul>';list='ul'}html+='<li>'+inline(m[1].replace(/^\[[ xX]\]\s*/,''))+'</li>'}
+    else if(m=l.match(/^\s*\d+[.、)]\s+(.*)/)){if(list!=='ol'){closeList();html+='<ol>';list='ol'}html+='<li>'+inline(m[1])+'</li>'}
+    else if(l.trim()===''){closeList()}
+    else{closeList();html+='<p>'+inline(l)+'</p>'}
+    i++;
+  }
+  closeList();if(inCode)html+='<pre>'+esc(code)+'</pre>';
+  return html;
+}
+function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const shown=items.filter(it=>{
+    const st=state[it.path]||{};
+    if(filter==='note'&&it.type!=='note')return false;
+    if(filter==='report'&&it.type!=='report')return false;
+    if(filter==='todo'&&!st.todo)return false;
+    if(filter==='unread'&&st.read)return false;
+    if(q&&!it.title.toLowerCase().includes(q)&&!it.path.toLowerCase().includes(q))return false;
+    return true;
+  });
+  $('#list').innerHTML=shown.map(it=>{
+    const st=state[it.path]||{};
+    const url=it.path.split('/').map(encodeURIComponent).join('/');
+    return '<div class="item'+(st.read?' read':'')+'">'
+      +'<div class="t" data-open="'+esc(it.path)+'">'+esc(it.title)+'</div>'
+      +'<div class="meta"><span class="tag">'+(it.type==='note'?'整理笔记':'报告')+'</span>'
+      +'<span>'+esc(it.date||'')+'</span><span>'+fmtSize(it.size)+'</span>'
+      +(st.read?'<span>已读</span>':'')+(st.todo?'<span>待办</span>':'')
+      +'<span class="acts">'
+      +'<button data-todo="'+esc(it.path)+'" class="'+(st.todo?'on':'')+'">待办</button>'
+      +'<button data-read="'+esc(it.path)+'" class="'+(st.read?'on':'')+'">已读</button>'
+      +'<a href="'+url+'" download>下载 MD</a>'
+      +'</span></div></div>';
+  }).join('')||'<p style="color:var(--muted)">没有符合的条目。</p>';
+  const readN=items.filter(it=>(state[it.path]||{}).read).length;
+  $('#stat').textContent='共 '+items.length+' 份（报告 '+items.filter(i=>i.type==='report').length+' · 整理笔记 '+items.filter(i=>i.type==='note').length+'）· 已读 '+readN+' · 显示 '+shown.length;
+}
+async function openItem(path){
+  const url=path.split('/').map(encodeURIComponent).join('/');
+  $('#reader').innerHTML='<p>加载中…</p>';
+  $('#list').style.display='none';$('#readerWrap').style.display='block';window.scrollTo(0,0);
+  try{
+    const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+    $('#reader').innerHTML=md(await r.text());
+    state[path]={...(state[path]||{}),read:true};save();
+  }catch(e){$('#reader').innerHTML='<p>读取失败（'+esc(String(e.message||e))+'），可点下载按钮直接下 MD。</p>'}
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){openItem(o.dataset.open);return}
+  const t=e.target.closest('[data-todo]');if(t){const p=t.dataset.todo;state[p]={...(state[p]||{}),todo:!(state[p]||{}).todo};save();render();return}
+  const r=e.target.closest('[data-read]');if(r){const p=r.dataset.read;state[p]={...(state[p]||{}),read:!(state[p]||{}).read};save();render();return}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));render()}
+});
+$('#q').addEventListener('input',render);
+$('#back').addEventListener('click',()=>{$('#readerWrap').style.display='none';$('#list').style.display='block';render()});
+fetch('manifest.json').then(r=>r.json()).then(m=>{items=m.items||[];render()})
+  .catch(e=>{$('#stat').textContent='清单加载失败：'+e.message});
+</script>
+</body>
+</html>
