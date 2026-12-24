@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T08:33:07.546Z",
+ "updated": "2026-12-24T08:33:19.349Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -64,6 +64,10 @@
   "reports/Claude赚51万美元8种方式-夏木.md": {
    "read": true,
    "ts": 1798101043091
+  },
+  "reports/GrokBot四页提示词自动交易-星芒观链.md": {
+   "read": true,
+   "ts": 1798101195843
   }
  },
  "genNotes": {},
