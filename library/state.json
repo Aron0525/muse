@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T08:35:06.173Z",
+ "updated": "2026-12-24T08:35:22.032Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -67,7 +67,9 @@
   },
   "reports/GrokBot四页提示词自动交易-星芒观链.md": {
    "read": true,
-   "ts": 1798101195843
+   "ts": 1798101318795,
+   "todo": false,
+   "fav": false
   }
  },
  "genNotes": {},
