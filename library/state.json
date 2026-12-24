@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T08:24:41.244Z",
+ "updated": "2026-12-24T08:24:52.009Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -55,6 +55,10 @@
    "read": true,
    "ts": 1798100678100,
    "deleted": true
+  },
+  "reports/AI快速进入陌生领域-Feifei.md": {
+   "read": true,
+   "ts": 1798100688955
   }
  },
  "genNotes": {}
