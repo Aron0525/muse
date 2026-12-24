@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T08:30:38.698Z",
+ "updated": "2026-12-24T08:30:46.318Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -63,8 +63,9 @@
   },
   "reports/Claude赚51万美元8种方式-夏木.md": {
    "read": true,
-   "ts": 1798101035137
+   "ts": 1798101043091
   }
  },
- "genNotes": {}
+ "genNotes": {},
+ "commands": []
 }
