@@ -160,12 +160,32 @@ function extractKnowledge(src){
     for(const o of heads){if(o.i>h.i&&o.level<=h.level){end=o.i;break}}
     return lines.slice(h.i,end).join('\n').trim();
   }
-  const cands=heads.filter(h=>h.level<=3&&h.text.indexOf('知识点')>=0)
-    .map(h=>({h:h,body:section(h)}))
-    .filter(c=>c.body.split('\n').length>2);
-  if(cands.length){
-    cands.sort((a,b)=>b.body.length-a.body.length);
-    return {body:cands[0].body,fallback:''};
+  function pick(re,exact){
+    const cands=heads.filter(h=>h.level<=3&&re.test(h.text))
+      .map(h=>({h:h,body:section(h)}))
+      .filter(c=>c.body.split('\n').length>2);
+    if(!cands.length)return null;
+    cands.sort((a,b)=>{
+      const ea=a.h.text.trim()===exact?0:1,eb=b.h.text.trim()===exact?0:1;
+      if(ea!==eb)return ea-eb;
+      if(a.h.level!==b.h.level)return a.h.level-b.h.level;
+      return b.body.length-a.body.length;
+    });
+    return cands[0];
+  }
+  // 新结构：来源 / 可信点 / 不可信点 / 知识点，分点保留；旧报告只有知识点时照旧只提取知识点。
+  const parts=[
+    pick(/^来源($|[：:、\s]|信息|与|说明)/,'来源'),
+    pick(/^(?!.*不可信点).*可信点/,'可信点'),
+    pick(/不可信点/,'不可信点'),
+    pick(/知识点/,'知识点')
+  ].filter(Boolean);
+  // 「不可信点」标题也含「可信点」，避免同一节被选两次
+  const seen=new Set(),uniq=parts.filter(p=>!seen.has(p.h.i)&&seen.add(p.h.i));
+  if(uniq.length){
+    const hasKnowledge=uniq.some(p=>/知识点/.test(p.h.text));
+    return {body:uniq.map(p=>p.body).join('\n\n'),
+      fallback:hasKnowledge?'':'原报告没有「知识点」标题，以下为来源/可信点/不可信点部分。'};
   }
   const listLines=lines.filter(l=>/^\s*(\d+[.、)]|[-*+])\s+.*\S/.test(l)&&l.trim().length>8);
   if(listLines.length>=3){
@@ -248,7 +268,7 @@ function renderToolBar(){
     const favAll=items.filter(it=>(state[it.path]||{}).fav&&!(state[it.path]||{}).deleted);
     bar.innerHTML='<button id="orgFav" '+(pending.length?'':'disabled')+'>一键整理收藏（待整理 '+pending.length+' / 收藏报告 '+favReports.length+'）</button>'
       +'<button id="copyFav" '+(favAll.length?'':'disabled')+'>复制收藏清单（'+favAll.length+'）</button>'
-      +'<span class="hint">把收藏报告的知识点提取到「整理笔记」；复制清单发给 Muse 即可整理同步</span>';
+      +'<span class="hint">把收藏报告的来源、可信点、不可信点和知识点提取到「整理笔记」；复制清单发给 Muse 即可整理同步</span>';
     const b=$('#orgFav');if(b)b.addEventListener('click',organizeFavs);
     const cb=$('#copyFav');if(cb)cb.addEventListener('click',copyFavList);
   }else if(filter==='note'){
