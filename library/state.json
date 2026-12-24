@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24T08:20:15.909Z",
+ "updated": "2026-12-24T08:22:39.914Z",
  "items": {
   "notes/视频报告库整合笔记.md": {
    "read": true,
@@ -46,6 +46,14 @@
   "reports/URnetwork台湾家宽提示词-pwb431124.md": {
    "read": true,
    "ts": 1798037981069
+  },
+  "notes/应届生找工作邪修-一片泽·知识点.md": {
+   "read": true,
+   "ts": 1798100419553
+  },
+  "reports/GrokBot造bot写提示词-LaurenTan.md": {
+   "read": true,
+   "ts": 1798100556550
   }
  },
  "genNotes": {}
