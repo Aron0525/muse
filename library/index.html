@@ -101,6 +101,7 @@ body.reading header{display:none}
 <div class="readerBar">
 <button class="back" id="back">← 返回</button>
 <button class="back" id="readerFav">收藏</button>
+<button class="back" id="readerRead">已读</button>
 <button class="back on" id="tabReport">报告</button>
 <button class="back" id="tabTranscript">转录原文</button>
 <a class="back" id="readerDl" href="#" download style="padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font-size:13.5px;text-decoration:none">下载 MD</a>
@@ -462,6 +463,9 @@ function syncReaderFav(){
   const on=!!(currentPath&&(state[currentPath]||{}).fav);
   $('#readerFav').classList.toggle('on',on);
   $('#readerFav').textContent=on?'已收藏':'收藏';
+  const rd=!!(currentPath&&(state[currentPath]||{}).read);
+  $('#readerRead').classList.toggle('on',rd);
+  $('#readerRead').textContent=rd?'已读 ✓':'标已读';
 }
 function showList(){
   currentPath=null;updateAskDoc();
@@ -491,7 +495,6 @@ async function openItem(path,push=true){
     reportCache[path]=text;
     if(currentPath!==path)return;
     if(readerTab==='report')$('#reader').innerHTML=md(text);
-    touch(path,{read:true});
   }catch(e){if(currentPath===path)$('#reader').innerHTML='<p>读取失败（'+esc(String(e.message||e))+'），可点上方下载按钮直接下 MD。</p>'}
 }
 window.addEventListener('popstate',e=>{
@@ -521,6 +524,7 @@ $('#q').addEventListener('input',render);
 $('#tabReport').addEventListener('click',()=>showReaderTab('report'));
 $('#tabTranscript').addEventListener('click',()=>showReaderTab('transcript'));
 $('#readerFav').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{fav:!(state[currentPath]||{}).fav});syncReaderFav()});
+$('#readerRead').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{read:!(state[currentPath]||{}).read});syncReaderFav()});
 $('#readerDl').addEventListener('click',()=>{if(!currentPath)return;touch(currentPath,{downloaded:true})});
 $('#back').addEventListener('click',()=>{if(pushed){history.back()}else{history.replaceState(null,'',location.pathname+location.search);showList()}});
 
